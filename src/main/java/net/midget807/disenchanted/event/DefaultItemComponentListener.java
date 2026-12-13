@@ -534,7 +534,7 @@ public class DefaultItemComponentListener {
                         Attributes.SUBMERGED_MINING_SPEED,
                         new AttributeModifier(
                                 DisenchantedMain.id("aqua_affinity"),
-                                4,
+                                0.8,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.CHEST

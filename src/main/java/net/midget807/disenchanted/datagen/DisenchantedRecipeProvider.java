@@ -69,6 +69,17 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_string", this.has(Items.STRING))
                         .save(this.output);
 
+                this.shaped(RecipeCategory.MISC, Items.SPONGE, 4)
+                        .group("equipment")
+                        .pattern("XBX")
+                        .pattern("BSB")
+                        .pattern("XBX")
+                        .define('S',Ingredient.of(Items.SULFUR))
+                        .define('B',Ingredient.of(Items.BAMBOO))
+                        .define('X',Ingredient.of(Items.STRING))
+                        .unlockedBy("has_sulfur", this.has(Items.SULFUR))
+                        .save(this.output);
+
                 this.shaped(RecipeCategory.MISC, Items.SHULKER_SHELL, 1)
                         .group("equipment")
                         .pattern(" S ")
