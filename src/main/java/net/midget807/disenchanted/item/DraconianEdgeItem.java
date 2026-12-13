@@ -145,7 +145,7 @@ public class DraconianEdgeItem extends Item {
                             1.0F
                     );
                 }
-                if (elapsed == 10) {
+                if (elapsed == 30) {
                     owner.level().playSound(
                             null,
                             owner.getX(),
