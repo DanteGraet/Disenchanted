@@ -43,7 +43,7 @@ public class DraconianEdgeItem extends Item {
         MobEffectInstance existingEffect = mob.getEffect(MobEffects.FIRE_RESISTANCE);
 
         if (existingEffect != null && !existingEffect.isInfiniteDuration()) {
-            int newEffectDuration = existingEffect.getDuration() - Mth.floor(20 * 45);
+            int newEffectDuration = existingEffect.getDuration() - Mth.floor(20 * 60);
 
             mob.removeEffect(MobEffects.FIRE_RESISTANCE);
 
@@ -256,7 +256,7 @@ public class DraconianEdgeItem extends Item {
 
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 7.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 8.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }

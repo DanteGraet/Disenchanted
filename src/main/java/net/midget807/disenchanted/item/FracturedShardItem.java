@@ -38,8 +38,12 @@ public class FracturedShardItem extends Item {
 
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
-                        player.sendSystemMessage(
-                                Component.literal("The Heavens remain silent, it's power already manifested."));
+
+                        Component message = Component.literal("The Heavens remain silent, it's power already manifested.");
+
+                        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                            p.sendSystemMessage(message);
+                        }
                     }
                     return InteractionResult.FAIL;
                 }
@@ -47,25 +51,33 @@ public class FracturedShardItem extends Item {
                 RitualManager.start(serverLevel, pos, ShardType.FRACTURED,
                         player != null ? player.getName().getString() : "unknown");
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.TRIDENT_THUNDER.value(),
-                        SoundSource.MASTER,
-                        1.0F,
-                        0.9F
-                );
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.END_PORTAL_SPAWN,
-                        SoundSource.MASTER,
-                        0.25F,
-                        0.8F
-                );
+                for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.TRIDENT_THUNDER.value(),
+                            SoundSource.MASTER,
+                            1.0F,
+                            0.9F
+                    );
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.END_PORTAL_SPAWN,
+                            SoundSource.MASTER,
+                            0.25F,
+                            0.8F
+                    );
+                }
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Heavens grow restless..."));
+
+                    Component message = Component.literal("The Heavens grow restless...");
+
+                    for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        p.sendSystemMessage(message);
+                    }
 
                     for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
                             new AABB(pos).inflate(15.0))) {

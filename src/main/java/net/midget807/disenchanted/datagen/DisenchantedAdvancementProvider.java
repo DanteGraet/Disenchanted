@@ -55,7 +55,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         false,
                         false
                 )
-                .addCriterion("has_crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.CRAFTING_TABLE)))
+                .addCriterion("has_diamond", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.DIAMOND)))
                 .save(output, DisenchantedMain.id("mythics/root"));
 
         AdvancementHolder draconian_edge = Advancement.Builder.advancement()

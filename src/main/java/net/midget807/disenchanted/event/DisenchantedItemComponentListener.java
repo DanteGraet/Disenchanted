@@ -137,6 +137,21 @@ public class DisenchantedItemComponentListener {
                 .append(Component.literal("g").withColor(0xF8E839))
                 .append(Component.literal("e").withColor(0xFFFF55))
         );
+        builder.set(DataComponents.CUSTOM_NAME, Component.empty().withStyle(style -> style.withItalic(false))
+                .append(Component.literal("D").withColor(0xAA0000))
+                .append(Component.literal("r").withColor(0xC31505))
+                .append(Component.literal("a").withColor(0xC82A0A))
+                .append(Component.literal("c").withColor(0xCE3F0F))
+                .append(Component.literal("o").withColor(0xD35415))
+                .append(Component.literal("n").withColor(0xD8691A))
+                .append(Component.literal("i").withColor(0xDE7F1F))
+                .append(Component.literal("a").withColor(0xE39424))
+                .append(Component.literal("n ").withColor(0xE8A92A))
+                .append(Component.literal("E").withColor(0xEEBE2F))
+                .append(Component.literal("d").withColor(0xF3D334))
+                .append(Component.literal("g").withColor(0xF8E839))
+                .append(Component.literal("e").withColor(0xFFFF55))
+        );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
@@ -195,12 +210,12 @@ public class DisenchantedItemComponentListener {
                 Component.literal("c").withColor(0xD3A634),
                 Component.literal("t \\n \\n").withColor(0xFFAA00),
                 Component.literal("Resistance Scorch \\n").withColor(0xAA0000),
-                Component.literal("Every hit reduces a Player's Fire Resistance By 45s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Every hit reduces a Player's Fire Resistance By 60s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Vermillion Veil \\n").withColor(0xAA0000),
                 Component.literal("When falling below 3 Hearts, gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
-                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, appplies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
+                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 5s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 90s \\n \\n").withColor(0xFFFFFF)
 
                 //Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
@@ -211,6 +226,18 @@ public class DisenchantedItemComponentListener {
     private static void modifyDigdag(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0x00AA00))
+                .append(Component.literal("c").withColor(0x07C51C))
+                .append(Component.literal("y").withColor(0x0ECC38))
+                .append(Component.literal("l").withColor(0x15D354))
+                .append(Component.literal("l").withColor(0x1CDA70))
+                .append(Component.literal("a ").withColor(0x23E18D))
+                .append(Component.literal("F").withColor(0x2AE8A9))
+                .append(Component.literal("a").withColor(0x31EFC5))
+                .append(Component.literal("n").withColor(0x38F6E1))
+                .append(Component.literal("g").withColor(0x55FFFF))
+        );
+        builder.set(DataComponents.CUSTOM_NAME, Component.empty().withStyle(style -> style.withItalic(false))
                 .append(Component.literal("S").withColor(0x00AA00))
                 .append(Component.literal("c").withColor(0x07C51C))
                 .append(Component.literal("y").withColor(0x0ECC38))
@@ -283,11 +310,11 @@ public class DisenchantedItemComponentListener {
                 Component.literal("d").withColor(0x3FFEF6),
                 Component.literal("e \\n \\n").withColor(0x55FFFF),
                 Component.literal("Hadal Blight \\n").withColor(0x5555FF),
-                Component.literal("On hit applies Poison for 3s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("On hit applies Poison for 2s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Abyssal Mark \\n").withColor(0x5555FF),
                 Component.literal("Every 5th hit deals double damage and drags the Player towards you. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Eutrophication \\n").withColor(0x5555FF),
-                Component.literal("Applies Weakness for 5s to Players in water within a 7 block radius after hit. \\n \\n").withColor(0xFFFFFF)
+                Component.literal("Applies Weakness for 3s to Players in water within a 7 block radius after hit. \\n \\n").withColor(0xFFFFFF)
                // Component.translatable("item.disenchanted.lore.scylla").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
         )));
 
@@ -296,6 +323,19 @@ public class DisenchantedItemComponentListener {
     private static void modifySkyFracture(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0x0000AA))
+                .append(Component.literal("k").withColor(0x0619C4))
+                .append(Component.literal("y ").withColor(0x0C32CA))
+                .append(Component.literal("F").withColor(0x124CD1))
+                .append(Component.literal("r").withColor(0x1965D7))
+                .append(Component.literal("a").withColor(0x1F7FDE))
+                .append(Component.literal("c").withColor(0x2598E4))
+                .append(Component.literal("t").withColor(0x2CB1EA))
+                .append(Component.literal("u").withColor(0x32CBF1))
+                .append(Component.literal("r").withColor(0x38E4F7))
+                .append(Component.literal("e").withColor(0x55FFFF))
+        );
+        builder.set(DataComponents.CUSTOM_NAME, Component.empty().withStyle(style -> style.withItalic(false))
                 .append(Component.literal("S").withColor(0x0000AA))
                 .append(Component.literal("k").withColor(0x0619C4))
                 .append(Component.literal("y ").withColor(0x0C32CA))
