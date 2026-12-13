@@ -39,12 +39,13 @@ public class AbyssopalegicShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.ABYSSOPALEGIC.id())) {
                     if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Abyssal Depths Stay Dormant, It's Power Already Manifested."));
+                                Component.literal("The Abyssal Depths stay dormant, itt's power already manifested."));
                     }
                     return InteractionResult.FAIL;
                 }
 
-                RitualManager.start(serverLevel, pos, ShardType.ABYSSOPALEGIC);
+                RitualManager.start(serverLevel, pos, ShardType.ABYSSOPALEGIC,
+                        player != null ? player.getName().getString() : "unknown");
 
                 serverLevel.playSound(
                         null,
@@ -64,11 +65,30 @@ public class AbyssopalegicShardItem extends Item {
                 );
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Abyssal Depths Stir..."));
+                    player.sendSystemMessage(Component.literal("The Abyssal Depths stir..."));
 
                     for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
-                            new AABB(pos).inflate(10.0))) {
-                        nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20*60*10, 0, false, true, true));
+                            new AABB(pos).inflate(15.0))) {
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.GLOWING,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.RESISTANCE,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
                     }
                 }
 
@@ -147,8 +167,5 @@ public class AbyssopalegicShardItem extends Item {
                 3,
                 0.07
         );
-
-        serverLevel.isRaining();
-
     }
 }

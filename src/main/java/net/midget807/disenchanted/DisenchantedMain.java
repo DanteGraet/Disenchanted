@@ -7,6 +7,7 @@ import net.midget807.disenchanted.event.DefaultItemComponentListener;
 import net.midget807.disenchanted.event.DisenchantedItemComponentListener;
 import net.midget807.disenchanted.event.LootTableListener;
 import net.midget807.disenchanted.event.UseBlockListener;
+import net.midget807.disenchanted.item.MaceCooldownEvents;
 import net.midget807.disenchanted.item.RitualManager;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
@@ -52,6 +53,8 @@ public class DisenchantedMain implements ModInitializer {
 
 		ServerLifecycleEvents.SERVER_STARTED.register(RitualManager::load);
 		ServerTickEvents.END_SERVER_TICK.register(RitualManager::tick);
+
+		MaceCooldownEvents.register();
 	}
 
 	public static Identifier id(String path) {

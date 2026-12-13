@@ -39,12 +39,13 @@ public class InfernalShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.INFERNAL.id())) {
                     if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Draconic Flame Continues Blazing, It's Power Already Manifested."));
+                                Component.literal("The Draconic Flame continues, unwavering, it's power already manifested."));
                     }
                     return InteractionResult.FAIL;
                 }
 
-                RitualManager.start(serverLevel, pos, ShardType.INFERNAL);
+                RitualManager.start(serverLevel, pos, ShardType.INFERNAL,
+                        player != null ? player.getName().getString() : "unknown");
 
                 serverLevel.playSound(
                         null,
@@ -64,7 +65,31 @@ public class InfernalShardItem extends Item {
                 );
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Draconic Flame Rekindles..."));
+                    player.sendSystemMessage(Component.literal("The Draconic Flame rekindles..."));
+
+                    for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
+                            new AABB(pos).inflate(15.0))) {
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.GLOWING,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.RESISTANCE,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                    }
                 }
 
                 itemStack.shrink(1);
@@ -141,11 +166,6 @@ public class InfernalShardItem extends Item {
                 3,
                 0.07
         );
-
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
-                new AABB(pos).inflate(16.0))) {
-            nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 600, 0, false, true, true));
-        }
 
     }
 }

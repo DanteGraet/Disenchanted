@@ -3,13 +3,13 @@ package net.midget807.disenchanted.item;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
@@ -24,22 +24,29 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.storage.LevelResource;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20 * 5 ;
+    public static final long RITUAL_TICKS = 20*60*15;   // 5 seconds for testing, 20L * 60 * 20 for 20 minutes
 
     private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
 
-    private static final Set<String> CLAIMED = new HashSet<>();
+    private record Claim(String player, String time) {
+    }
+
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
+
+    private static final Map<String, Claim> CLAIMED = new HashMap<>();
     private static final List<Ritual> ACTIVE = new ArrayList<>();
     private static final Map<BlockPos, UUID> TIMER_STANDS = new HashMap<>();
 
 
     public static boolean isClaimed(String id) {
-        return CLAIMED.contains(id);
+        return CLAIMED.containsKey(id);
     }
 
-    public static void start(ServerLevel level, BlockPos pos, ShardType type) {
-        CLAIMED.add(type.id());
+    public static void start(ServerLevel level, BlockPos pos, ShardType type, String playerName) {
+        String safeName = playerName.replace("|", "");   // "|" is the file's separator
+        CLAIMED.put(type.id(), new Claim(safeName, ZonedDateTime.now().format(TIME_FORMAT)));
+
         ACTIVE.add(new Ritual(type.id(), level.dimension().toString(), pos.immutable(),
                 level.getGameTime() + RITUAL_TICKS));
         save(level.getServer());
@@ -154,8 +161,8 @@ public class RitualManager {
 
     private static void save(MinecraftServer server) {
         List<String> lines = new ArrayList<>();
-        for (String id : CLAIMED) {
-            lines.add("claimed|" + id);
+        for (Map.Entry<String, Claim> e : CLAIMED.entrySet()) {
+            lines.add("claimed|" + e.getKey() + "|" + e.getValue().player() + "|" + e.getValue().time());
         }
         for (Ritual r : ACTIVE) {
             lines.add("active|" + r.id() + "|" + r.dimension() + "|"
@@ -185,7 +192,9 @@ public class RitualManager {
             for (String line : Files.readAllLines(path)) {
                 String[] p = line.split("\\|");
                 if (p[0].equals("claimed") && p.length >= 2) {
-                    CLAIMED.add(p[1]);
+                    String player = p.length >= 3 ? p[2] : "unknown";
+                    String time = p.length >= 4 ? p[3] : "unknown";
+                    CLAIMED.put(p[1], new Claim(player, time));
                 } else if (p[0].equals("active") && p.length >= 7) {
                     ACTIVE.add(new Ritual(p[1], p[2],
                             new BlockPos(Integer.parseInt(p[3]), Integer.parseInt(p[4]), Integer.parseInt(p[5])),

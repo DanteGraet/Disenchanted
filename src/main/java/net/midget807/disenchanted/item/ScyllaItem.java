@@ -56,7 +56,7 @@ public class ScyllaItem extends TridentItem {
         UUID mob_id = mob.getUUID();
         long present_mark_time = mob.level().getGameTime();
 
-        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*10) {
+        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*7) {
             abyssal_marks.put(mob_id, 0);
         }
         marking_time.put(mob_id, present_mark_time);
@@ -111,21 +111,28 @@ public class ScyllaItem extends TridentItem {
 
         if (owner instanceof LivingEntity ownerEntity && slot == EquipmentSlot.MAINHAND) {
 
-            AABB area = ownerEntity.getBoundingBox().inflate(5.0);
+            AABB area = ownerEntity.getBoundingBox().inflate(7.0);
 
             List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area, entity -> entity != ownerEntity && entity.isInWater());
 
             for (LivingEntity target : targets) {
-                target.addEffect(
-                        new MobEffectInstance(
-                                MobEffects.WEAKNESS,
-                                20*5,
-                                0,
-                                false,
-                                true,
-                                true
-                        )
-                );
+
+                UUID id = target.getUUID();
+                int marks = abyssal_marks.getOrDefault(id, 0);
+                boolean recent = level.getGameTime() - marking_time.getOrDefault(id, 0L) <= 20*5;
+
+                if (marks >= 1) {
+                    target.addEffect(
+                            new MobEffectInstance(
+                                    MobEffects.WEAKNESS,
+                                    20*5,
+                                    0,
+                                    false,
+                                    true,
+                                    true
+                            )
+                    );
+                }
             }
         }
 
@@ -142,6 +149,7 @@ public class ScyllaItem extends TridentItem {
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 6.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_movement"),1.0,AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_fall_reduction"), -0.25, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }
 }

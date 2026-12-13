@@ -4,6 +4,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -12,6 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
@@ -40,22 +42,34 @@ public class SkyFractureItem extends Item {
         super.hurtEnemy(itemStack, mob, attacker);
 
         if (mob instanceof ServerPlayer target_player) {
-            target_player.getCooldowns().addCooldown(new ItemStack(Items.SHIELD), 20*8);
 
             if (target_player.isBlocking()) {
                 target_player.stopUsingItem();
+
+                target_player.getCooldowns().addCooldown(new ItemStack(Items.SHIELD), 20*8);
 
                 double dx = attacker.getX() - target_player.getX();
                 double dy = attacker.getY() - target_player.getY();
                 DamageSource source = attacker.createDamageSource();
                 target_player.knockback(0.7, dx, dy, source, 0.0F);
 
+                target_player.addEffect(
+                        new MobEffectInstance(
+                                MobEffects.MINING_FATIGUE,
+                                20*2,
+                                0,
+                                false,
+                                true,
+                                true
+                        )
+                );
+
                 target_player.level().playSound(
                         null,
                         target_player.getX(),
                         target_player.getY(),
                         target_player.getZ(),
-                        SoundEvents.ANVIL_USE,
+                        SoundEvents.ANVIL_BREAK,
                         SoundSource.MASTER,
                         1.0F,
                         0.6F
@@ -73,11 +87,11 @@ public class SkyFractureItem extends Item {
             serverLevel.addFreshEntity(bolt);
             DamageSource source = attacker.createDamageSource();
             mob.setInvulnerableTime(0);
-            mob.hurtServer(serverLevel, source, 10F);
+            mob.hurtServer(serverLevel, source, 15.0F);
             mob.addEffect(
                     new MobEffectInstance(
                             MobEffects.SLOWNESS,
-                            20,
+                            20*2,
                             5,
                             false,
                             true,
@@ -102,11 +116,11 @@ public class SkyFractureItem extends Item {
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         super.inventoryTick(itemStack, level, owner, slot);
 
-        if (owner instanceof LivingEntity && slot == EquipmentSlot.MAINHAND) {
+        if (owner instanceof LivingEntity && (slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND)) {
             ((LivingEntity) owner).addEffect(
                     new MobEffectInstance(
                             MobEffects.SPEED,
-                            20*3,
+                            20*5,
                             0,
                             false,
                             false,
@@ -127,8 +141,9 @@ public class SkyFractureItem extends Item {
 
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 5.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -3.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "sky_fracture_fall_reduction"), -0.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }
 }

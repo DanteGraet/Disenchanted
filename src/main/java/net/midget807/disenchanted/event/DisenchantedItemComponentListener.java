@@ -195,12 +195,12 @@ public class DisenchantedItemComponentListener {
                 Component.literal("c").withColor(0xD3A634),
                 Component.literal("t \\n \\n").withColor(0xFFAA00),
                 Component.literal("Resistance Scorch \\n").withColor(0xAA0000),
-                Component.literal("Every Full Charge Hit Reduces Target's Fire Resistance By 60s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Every hit reduces a Player's Fire Resistance By 45s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Vermillion Veil \\n").withColor(0xAA0000),
-                Component.literal("When Falling Below 3 Hearts, Gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
+                Component.literal("When falling below 3 Hearts, gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
-                Component.literal("On Shift-Right Click, Generate a Shockwave That Knocks Back, Applies Weakness for 10s and Briefly Stuns Targets Within 5 Blocks. \\n").withColor(0xFFFFFF),
+                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, appplies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 90s \\n \\n").withColor(0xFFFFFF)
 
                 //Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
@@ -283,11 +283,11 @@ public class DisenchantedItemComponentListener {
                 Component.literal("d").withColor(0x3FFEF6),
                 Component.literal("e \\n \\n").withColor(0x55FFFF),
                 Component.literal("Hadal Blight \\n").withColor(0x5555FF),
-                Component.literal("On Hit Applies Poison For 3s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("On hit applies Poison for 3s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Abyssal Mark \\n").withColor(0x5555FF),
-                Component.literal("Every 5th Hit Deals Double Damage and Drags the Victim Towards You. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Every 5th hit deals double damage and drags the Player towards you. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Eutrophication \\n").withColor(0x5555FF),
-                Component.literal("Applies Weakness to Everything in Water within a 10 Block Radius. \\n \\n").withColor(0xFFFFFF)
+                Component.literal("Applies Weakness for 5s to Players in water within a 7 block radius after hit. \\n \\n").withColor(0xFFFFFF)
                // Component.translatable("item.disenchanted.lore.scylla").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
         )));
 
@@ -362,11 +362,11 @@ public class DisenchantedItemComponentListener {
                 Component.literal("g").withColor(0x3FFEF2),
                 Component.literal("e \\n \\n").withColor(0x55FFFF),
                 Component.literal("Skyfall \\n").withColor(0x55FFFF),
-                Component.literal("Falling 10 Blocks Then Hitting an Entity Strikes Them With Lightning and Briefly Stuns Them. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Hitting players after falling 10 blocks strikes them with lightning, dealing heavy damage, and briefly stuns them. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Heaven Piercer \\n").withColor(0x55FFFF),
-                Component.literal("Disables Shields for 8s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("On hitting a shielding Player, disables their shield for 8s and applies Mining Fatigue for 3s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Stormstrde \\n").withColor(0x55FFFF),
-                Component.literal("Provides Innate Speed. \\n \\n").withColor(0xFFFFFF)
+                Component.literal("Provides innate Speed when in Main or Off-Hand, and reduces fall damage by half. \\n \\n").withColor(0xFFFFFF)
         )));
 
     }

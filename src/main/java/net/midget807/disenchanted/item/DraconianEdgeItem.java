@@ -43,7 +43,7 @@ public class DraconianEdgeItem extends Item {
         MobEffectInstance existingEffect = mob.getEffect(MobEffects.FIRE_RESISTANCE);
 
         if (existingEffect != null && !existingEffect.isInfiniteDuration()) {
-            int newEffectDuration = existingEffect.getDuration() - Mth.floor(20 * 60 * attacker.getSwingAnimation(0.0f));
+            int newEffectDuration = existingEffect.getDuration() - Mth.floor(20 * 45);
 
             mob.removeEffect(MobEffects.FIRE_RESISTANCE);
 
@@ -60,8 +60,6 @@ public class DraconianEdgeItem extends Item {
                 );
             }
         }
-
-        mob.igniteForSeconds(2);
     }
 
     private final Map<UUID, Long> last_Triggered = new HashMap<>();
@@ -75,7 +73,7 @@ public class DraconianEdgeItem extends Item {
             ((LivingEntity) owner).addEffect(
                     new MobEffectInstance(
                             MobEffects.FIRE_RESISTANCE,
-                            20,
+                            20*3,
                             0,
                             false,
                             false,
@@ -106,7 +104,7 @@ public class DraconianEdgeItem extends Item {
                         owner.getZ(),
                         SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE,
                         SoundSource.MASTER,
-                        1.0F,
+                        1.3F,
                         1.0F
                 );
             }
@@ -116,7 +114,7 @@ public class DraconianEdgeItem extends Item {
 
             long elapsed = level.getGameTime() - charge.get(owner.getUUID());
 
-            if (!owner.isShiftKeyDown() || elapsed > 100) {
+            if (!owner.isShiftKeyDown() || elapsed > 60) {
                 charge.remove(owner.getUUID());
             } else {
                 int count = 2 + (int) (elapsed/10);
@@ -147,7 +145,7 @@ public class DraconianEdgeItem extends Item {
                             1.0F
                     );
                 }
-                if (elapsed == 40) {
+                if (elapsed == 10) {
                     owner.level().playSound(
                             null,
                             owner.getX(),
@@ -160,7 +158,7 @@ public class DraconianEdgeItem extends Item {
                     );
                 }
 
-                if (elapsed >= 60) {
+                if (elapsed >= 40) {
                     charge.remove(owner.getUUID());
                     shockwave(level, (Player) owner, itemStack);
                 }
@@ -174,23 +172,23 @@ public class DraconianEdgeItem extends Item {
     }
 
     private void shockwave(ServerLevel serverLevel, Player player, ItemStack stack){
-        AABB area = player.getBoundingBox().inflate(5.0);
+        AABB area = player.getBoundingBox().inflate(7.0);
         List<LivingEntity> targets = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
                 area,
-                e -> e != player && e.distanceTo(player) <= 5.0
+                e -> e != player && e.distanceTo(player) <= 7.0
         );
 
         DamageSource source = player.createDamageSource();
 
         for (LivingEntity target : targets) {
             target.damageCooldownTime = 0;
-            target.hurtServer(serverLevel, source, 20.0F);
+            target.hurtServer(serverLevel, source, 25.0F);
 
             target.addEffect(
                     new MobEffectInstance(
                             MobEffects.WEAKNESS,
-                            20 * 10,
+                            20*10,
                             0,
                             false,
                             true,
@@ -200,7 +198,7 @@ public class DraconianEdgeItem extends Item {
             target.addEffect(
                     new MobEffectInstance(
                             MobEffects.SLOWNESS,
-                            20,
+                            20*2,
                             5,
                             false,
                             true,
@@ -222,7 +220,7 @@ public class DraconianEdgeItem extends Item {
 
             double dx = player.getX() - target.getX();
             double dz = player.getZ() - target.getZ();
-            target.knockback(1.2, dx, dz, source, 0.0F);
+            target.knockback(1.5, dx, dz, source, 0.0F);
         }
 
         serverLevel.playSound(

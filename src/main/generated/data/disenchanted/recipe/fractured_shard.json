@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "group": "equipment",
   "key": {
-    "C": "disenchanted:crystallised_affinity",
+    "C": "minecraft:amethyst_shard",
     "H": "minecraft:nether_star",
     "N": "minecraft:echo_shard"
   },

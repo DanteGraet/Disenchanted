@@ -39,12 +39,13 @@ public class FracturedShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Heavens Remain Silent, It's Power Already Manifested."));
+                                Component.literal("The Heavens remain silent, it's power already manifested."));
                     }
                     return InteractionResult.FAIL;
                 }
 
-                RitualManager.start(serverLevel, pos, ShardType.FRACTURED);
+                RitualManager.start(serverLevel, pos, ShardType.FRACTURED,
+                        player != null ? player.getName().getString() : "unknown");
 
                 serverLevel.playSound(
                         null,
@@ -64,7 +65,31 @@ public class FracturedShardItem extends Item {
                 );
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Heavens Tremble..."));
+                    player.sendSystemMessage(Component.literal("The Heavens grow restless..."));
+
+                    for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
+                            new AABB(pos).inflate(15.0))) {
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.GLOWING,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.RESISTANCE,
+                                        20*60*15,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                    }
                 }
 
                 itemStack.shrink(1);
@@ -142,11 +167,6 @@ public class FracturedShardItem extends Item {
                 3,
                 0.07
         );
-
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
-                new AABB(pos).inflate(16.0))) {
-            nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 600, 0, false, true, true));
-        }
 
     }
 }
