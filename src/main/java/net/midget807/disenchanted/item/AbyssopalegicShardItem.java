@@ -39,7 +39,7 @@ public class AbyssopalegicShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.ABYSSOPALEGIC.id())) {
                     if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Abyssal Depths stay dormant, itt's power already manifested."));
+                                Component.literal("The Abyssal Depths stay dormant, it's power already manifested."));
                     }
                     return InteractionResult.FAIL;
                 }

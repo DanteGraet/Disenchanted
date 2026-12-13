@@ -38,6 +38,7 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
+            context.modify(Items.ENDER_PEARL, builder -> modifyEnderPearl(builder));
 
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
             context.modify(Items.LEATHER_LEGGINGS, builder -> modifyLeatherLeggings(builder));
@@ -245,6 +246,10 @@ public class DefaultItemComponentListener {
 
     private static void modifyWindCharge(DataComponentMap.Builder builder) {
         builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(1.5F));
+    }
+
+    private static void modifyEnderPearl(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(60.0F));
     }
 
     private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
