@@ -1,7 +1,9 @@
 package net.midget807.disenchanted.item;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -140,6 +142,12 @@ public class ScyllaItem extends TridentItem {
 
         if (itemStack.getEnchantments().getLevel(riptide) != 2) {
             itemStack.enchant(riptide, 2);
+        }
+
+        Component defaultName = itemStack.getItem().components().get(DataComponents.CUSTOM_NAME);
+
+        if (defaultName != null && !defaultName.equals(itemStack.get(DataComponents.CUSTOM_NAME))) {
+            itemStack.set(DataComponents.CUSTOM_NAME, defaultName);
         }
 
     }

@@ -24,7 +24,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.storage.LevelResource;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20*60*15;   // 5 seconds for testing, 20L * 60 * 20 for 20 minutes
+    public static final long RITUAL_TICKS = 20*60*15;
 
     private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
@@ -44,7 +44,7 @@ public class RitualManager {
     }
 
     public static void start(ServerLevel level, BlockPos pos, ShardType type, String playerName) {
-        String safeName = playerName.replace("|", "");   // "|" is the file's separator
+        String safeName = playerName.replace("|", "");
         CLAIMED.put(type.id(), new Claim(safeName, ZonedDateTime.now().format(TIME_FORMAT)));
 
         ACTIVE.add(new Ritual(type.id(), level.dimension().toString(), pos.immutable(),

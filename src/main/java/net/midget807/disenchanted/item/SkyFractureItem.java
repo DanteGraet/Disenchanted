@@ -3,7 +3,9 @@ package net.midget807.disenchanted.item;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -135,6 +137,12 @@ public class SkyFractureItem extends Item {
 
         if (itemStack.getEnchantments().getLevel(lunge) != 3) {
             itemStack.enchant(lunge, 3);
+        }
+
+        Component defaultName = itemStack.getItem().components().get(DataComponents.CUSTOM_NAME);
+
+        if (defaultName != null && !defaultName.equals(itemStack.get(DataComponents.CUSTOM_NAME))) {
+            itemStack.set(DataComponents.CUSTOM_NAME, defaultName);
         }
 
     }

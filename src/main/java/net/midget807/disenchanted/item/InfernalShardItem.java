@@ -38,8 +38,12 @@ public class InfernalShardItem extends Item {
 
                 if (RitualManager.isClaimed(ShardType.INFERNAL.id())) {
                     if (player != null) {
-                        player.sendSystemMessage(
-                                Component.literal("The Draconic Flame continues, unwavering, it's power already manifested."));
+
+                        Component message = Component.literal("The Draconic Flame continues, unwavering, it's power already manifested.");
+
+                        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                            p.sendSystemMessage(message);
+                        }
                     }
                     return InteractionResult.FAIL;
                 }
@@ -65,7 +69,12 @@ public class InfernalShardItem extends Item {
                 );
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Draconic Flame rekindles..."));
+
+                    Component message = Component.literal("The Draconic Flame rekindles...");
+
+                    for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        p.sendSystemMessage(message);
+                    }
 
                     for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
                             new AABB(pos).inflate(15.0))) {
