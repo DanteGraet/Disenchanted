@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "disenchanted:item/abyssopalegic_shard"
+    "layer0": "disenchanted:item/abyssal_fang"
   }
 }

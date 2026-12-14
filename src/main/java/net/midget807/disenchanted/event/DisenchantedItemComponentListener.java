@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Rarity;
 
-import javax.xml.crypto.Data;
 import java.util.List;
 
 public class DisenchantedItemComponentListener {
@@ -29,7 +28,7 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.DRACONIAN_EDGE, builder -> modifyFirebirb(builder));
             context.modify(DisenchantedItems.SCYLLA, builder -> modifyDigdag(builder));
             context.modify(DisenchantedItems.SKY_FRACTURE, builder -> modifySkyFracture(builder));
-            context.modify(DisenchantedItems.ABYSSOPALEGIC_SHARD, builder -> modifyAbyssopalegicShard(builder));
+            context.modify(DisenchantedItems.ABYSSAL_FANG, builder -> modifyAbyssopalegicShard(builder));
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));

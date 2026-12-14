@@ -30,11 +30,9 @@ public class DisenchantedItemGroups {
                     GILDED_PLATING,
                     CHAIN_MAIL,
                     REINFORCED_IRON_PLATING,
-                    ABYSSOPALEGIC_SHARD,
+                    ABYSSAL_FANG,
                     INFERNAL_SHARD,
-                    FRACTURED_SHARD,
-                    AERIALITE_SHARD,
-                    CRYSTALLISED_AFFINITY
+                    FRACTURED_SHARD
             );
         });
 
@@ -42,8 +40,7 @@ public class DisenchantedItemGroups {
             output.insertBefore(WOODEN_SWORD,
                     DRACONIAN_EDGE,
                     SCYLLA,
-                    SKY_FRACTURE,
-                    AEROLITE_MACE
+                    SKY_FRACTURE
             );
             output.accept(FROST_ARROW);
             output.accept(EXPLOSIVE_ARROW);

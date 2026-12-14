@@ -23,7 +23,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
@@ -79,7 +78,7 @@ public class DisenchantedItems {
             )
     );
 
-    public static final Item ABYSSOPALEGIC_SHARD = register("abyssopalegic_shard", properties -> new AbyssopalegicShardItem(properties));
+    public static final Item ABYSSAL_FANG = register("abyssal_fang", properties -> new AbyssopalegicShardItem(properties));
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));
     public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));

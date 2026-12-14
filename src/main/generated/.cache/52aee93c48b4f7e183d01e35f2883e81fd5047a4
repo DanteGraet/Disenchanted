@@ -1,5 +1,5 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Model Definitions
-e92480ba84447ba06db837c010863b31f4428f80 assets/disenchanted/items/abyssopalegic_shard.json
+d2689297a514de9c0fbd315505dd629ee61ef31f assets/disenchanted/items/abyssal_fang.json
 8cbfe3a453b8513bbfb3af9c1751f850ff3e1bb9 assets/disenchanted/items/aerialite_shard.json
 2d5310d271bed49c7e6d80deec23a979bf5a51fe assets/disenchanted/items/bastion_tablet_fragment.json
 60ed6a3e2c3ab36b13abe49c61fd6f23037ba1c9 assets/disenchanted/items/chain_mail.json
@@ -25,7 +25,7 @@ efd35244203e6629d454a2917506d49d68b9c3af assets/disenchanted/items/scylla.json
 69c233e23b3207cb22d2780a9a26b3d8b52b077b assets/disenchanted/items/sky_fracture.json
 29f5d47a07178c5522a3f2c194037fb0db9ed900 assets/disenchanted/items/underworld_tablet.json
 8ac6123395fc88164d8461c30d1dd5a107c4d838 assets/disenchanted/items/vault_tablet_fragment.json
-8f3c396064800515371bf894f53d01337fe0192c assets/disenchanted/models/item/abyssopalegic_shard.json
+0d6fbe123ceaa9e3c7787d646090e9a7e19a947a assets/disenchanted/models/item/abyssal_fang.json
 2ec132198c05ab254d5bff21d8c1c8f6d4063eda assets/disenchanted/models/item/aerialite_shard.json
 2b62b1a263758b0ec97aa7a68b2a1a7d7cf272e0 assets/disenchanted/models/item/bastion_tablet_fragment.json
 d96f17411183f6a48b514fbb4b78786c5314e39f assets/disenchanted/models/item/chain_mail.json

@@ -2,7 +2,6 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -47,9 +46,8 @@ public class DisenchantedModelProvider extends FabricModelProvider {
         this.generateWithCustomHandModel(itemModelGenerators, SCYLLA);
 
         itemModelGenerators.generateFlatItem(INFERNAL_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ABYSSOPALEGIC_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ABYSSAL_FANG, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(FRACTURED_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(AERIALITE_SHARD, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(CRYSTALLISED_AFFINITY, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateBow(LONGBOW);

@@ -10,11 +10,8 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.references.BlockItemIds;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -22,10 +19,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
-
-import static net.minecraft.data.recipes.RecipeProvider.getItemName;
 
 public class DisenchantedRecipeProvider extends FabricRecipeProvider {
     public DisenchantedRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
@@ -253,7 +247,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
 
                 //mythics
-                this.shaped(RecipeCategory.MISC, DisenchantedItems.ABYSSOPALEGIC_SHARD, 1)
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.ABYSSAL_FANG, 1)
                         .group("equipment")
                         .pattern(" NC")
                         .pattern("NHN")
