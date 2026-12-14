@@ -15,6 +15,7 @@ import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItemGroups;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
+import net.midget807.disenchanted.registry.DisenchantedParticles;
 import net.midget807.disenchanted.registry.DisenchantedRecipe;
 import net.midget807.disenchanted.registry.DisenchantedRecipeBookCategories;
 import net.midget807.disenchanted.registry.DisenchantedStats;
@@ -46,7 +47,8 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedRecipe.registerModRecipes();
 		DisenchantedRecipeBookCategories.registerModRecipeCategories();
 		DisenchantedEntities.registerModEntities();
-		DisenchantedDamageTypes.registerDamageTypes();
+		DisenchantedDamageTypes.registerModDamageTypes();
+		DisenchantedParticles.registerModParticles();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();

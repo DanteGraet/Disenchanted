@@ -21,7 +21,7 @@ public class DisenchantedDamageTypes {
         return source;
     }
 
-    public static void registerDamageTypes() {
+    public static void registerModDamageTypes() {
         DisenchantedMain.LOGGER.info("Registering Disenchanted Damage Types");
     }
 }
