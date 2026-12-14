@@ -78,17 +78,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('X',Ingredient.of(Items.STRING))
                         .unlockedBy("has_sulfur", this.has(Items.SULFUR))
                         .save(this.output);
-
-                this.shaped(RecipeCategory.MISC, Items.SHULKER_SHELL, 1)
-                        .group("equipment")
-                        .pattern(" S ")
-                        .pattern("SAS")
-                        .pattern(" S ")
-                        .define('A',Ingredient.of(Items.AMETHYST_SHARD))
-                        .define('S',this.tag(DisenchantedTags.Items.SHELLS))
-                        .unlockedBy("has_shard", this.has(Items.AMETHYST_SHARD))
-                        .save(this.output);
-
+                
                 this.shaped(RecipeCategory.MISC, Items.SCULK_CATALYST, 1)
                         .group("equipment")
                         .pattern(" E ")
