@@ -7,6 +7,7 @@ import net.midget807.disenchanted.item.AerialiteShardItem;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
 import net.midget807.disenchanted.item.DraconianEdgeItem;
 import net.midget807.disenchanted.item.FracturedShardItem;
+import net.midget807.disenchanted.item.HeavyCrossbowItem;
 import net.midget807.disenchanted.item.InfernalShardItem;
 import net.midget807.disenchanted.item.LongbowItem;
 import net.midget807.disenchanted.item.ScyllaItem;
@@ -85,6 +86,7 @@ public class DisenchantedItems {
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
 
     public static final Item LONGBOW = register("longbow", LongbowItem::new);
+    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", HeavyCrossbowItem::new);
 
     public static final Item FROST_ARROW = register("frost_arrow", FrostArrowItem::new);
     public static final Item EXPLOSIVE_ARROW = register("explosive_arrow", ExplosiveArrowItem::new);

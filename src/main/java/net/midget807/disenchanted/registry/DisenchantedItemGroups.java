@@ -42,6 +42,8 @@ public class DisenchantedItemGroups {
                     SCYLLA,
                     SKY_FRACTURE
             );
+            output.insertAfter(BOW, LONGBOW);
+            output.insertAfter(CROSSBOW, HEAVY_CROSSBOW);
             output.accept(FROST_ARROW);
             output.accept(EXPLOSIVE_ARROW);
             output.accept(RICOCHET_ARROW);
