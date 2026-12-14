@@ -57,6 +57,9 @@ public class DisenchantedTags {
         public static final TagKey<Item> OTHER_TOOLS = createTag("other_tools");
         public static final TagKey<Item> MYTHICS = createTag("mythics");
 
+        public static final TagKey<Item> ARROWS = createTag("arrows");
+        public static final TagKey<Item> PRICKLY = createTag("prickly");
+
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
 
         private static TagKey<Item> createTag(String name) {

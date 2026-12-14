@@ -3,12 +3,17 @@
   "package": "net.midget807.disenchanted.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "AbstractArrowMixin",
     "EnchantingTableBlockMixin",
     "GrindstoneBlockMixin",
+    "HealOrHarmMobEffectMixin",
     "ItemStackMixin",
     "MobEffectsMixin",
+    "PufferfishMixin",
     "RecipeManagerAccessor",
-    "SpawnEggItemMixin"
+    "SpawnEggItemMixin",
+    "accessor.AbstractArrowAccessor",
+    "accessor.ProjectileAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -45,6 +45,11 @@ public class DisenchantedItemGroups {
                     SKY_FRACTURE,
                     AEROLITE_MACE
             );
+            output.accept(FROST_ARROW);
+            output.accept(EXPLOSIVE_ARROW);
+            output.accept(RICOCHET_ARROW);
+            output.accept(MAGIC_ARROW);
+            output.accept(ECHO_ARROW);
         });
     }
 }

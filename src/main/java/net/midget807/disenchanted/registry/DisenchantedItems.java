@@ -8,14 +8,22 @@ import net.midget807.disenchanted.item.CustomSmithingTemplates;
 import net.midget807.disenchanted.item.DraconianEdgeItem;
 import net.midget807.disenchanted.item.FracturedShardItem;
 import net.midget807.disenchanted.item.InfernalShardItem;
+import net.midget807.disenchanted.item.LongbowItem;
 import net.midget807.disenchanted.item.ScyllaItem;
 import net.midget807.disenchanted.item.SkyFractureItem;
+import net.midget807.disenchanted.item.arrow.EchoArrowItem;
+import net.midget807.disenchanted.item.arrow.ExplosiveArrowItem;
+import net.midget807.disenchanted.item.arrow.FrostArrowItem;
+import net.midget807.disenchanted.item.arrow.MagicArrowItem;
+import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
+import net.midget807.disenchanted.item.arrow.WarpArrowItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
@@ -76,6 +84,15 @@ public class DisenchantedItems {
     public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
+
+    public static final Item LONGBOW = register("longbow", LongbowItem::new);
+
+    public static final Item FROST_ARROW = register("frost_arrow", FrostArrowItem::new);
+    public static final Item EXPLOSIVE_ARROW = register("explosive_arrow", ExplosiveArrowItem::new);
+    public static final Item WARP_ARROW = register("warp_arrow", WarpArrowItem::new);
+    public static final Item RICOCHET_ARROW = register("ricochet_arrow", RicochetArrowItem::new);
+    public static final Item MAGIC_ARROW = register("magic_arrow", MagicArrowItem::new);
+    public static final Item ECHO_ARROW = register("echo_arrow", EchoArrowItem::new);
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);

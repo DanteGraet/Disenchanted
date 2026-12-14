@@ -55,6 +55,11 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlocks("has_feather", has(Items.FEATHER))
                         .unlocks("has_flint", has(Items.FLINT))
                         .save(this.output, DisenchantedMain.id(getItemName(Items.ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.SPECTRAL_ARROW), Ingredient.of(Items.LAPIS_LAZULI), Ingredient.of(Items.ENDER_PEARL), DisenchantedItems.MAGIC_ARROW, 1)
+                        .unlocks("has_spectral_arrow", this.has(Items.SPECTRAL_ARROW))
+                        .unlocks("has_lapis_lazuli", has(Items.LAPIS_LAZULI))
+                        .unlocks("has_ender_pearl", has(Items.ENDER_PEARL))
+                        .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.MAGIC_ARROW) + "_fletching").toString());
 
                 this.shapeless(RecipeCategory.MISC, Items.LEATHER, 1).requires(Items.RABBIT_HIDE, 2).unlockedBy("has_rabbit_hide", this.has(Items.RABBIT_HIDE)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, Items.STRING, 4).requires(ItemTags.WOOL).unlockedBy("has_wool", this.has(ItemTags.WOOL)).save(this.output);
@@ -281,6 +286,18 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_amethyst", this.has(Items.AMETHYST_SHARD))
                         .save(this.output);
 
+                this.shapeless(RecipeCategory.MISC, Items.PUFFERFISH, 1)
+                        .requires(ItemTags.FISHES)
+                        .requires(DisenchantedTags.Items.PRICKLY)
+                        .unlockedBy("has_fishes", this.has(ItemTags.FISHES))
+                        .unlockedBy("has_prickly", this.has(DisenchantedTags.Items.PRICKLY))
+                        .save(this.output);
+                this.shapeless(RecipeCategory.MISC, Items.PUFFERFISH_BUCKET, 1)
+                        .requires(Items.PUFFERFISH)
+                        .requires(Items.WATER_BUCKET)
+                        .unlockedBy("has_pufferfish", this.has(Items.PUFFERFISH))
+                        .unlockedBy("has_bucket", this.has(Items.WATER_BUCKET))
+                        .save(this.output);
             }
 
             public void diamondSmithing(final Item base, final RecipeCategory category, final Item result) {

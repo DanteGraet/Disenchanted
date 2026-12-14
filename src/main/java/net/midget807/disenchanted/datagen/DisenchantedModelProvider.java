@@ -11,6 +11,8 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.world.item.Item;
 
+import static net.midget807.disenchanted.registry.DisenchantedItems.*;
+
 public class DisenchantedModelProvider extends FabricModelProvider {
     public DisenchantedModelProvider(FabricPackOutput output) {
         super(output);
@@ -24,31 +26,38 @@ public class DisenchantedModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.VAULT_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.FORTRESS_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.BASTION_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HARVEST_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VAULT_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(FORTRESS_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BASTION_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.OVERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.UNDERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(OVERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(UNDERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.HEAVY_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HEAVY_CRYSTAL, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CUT_LEATHER, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.COPPER_PLATING, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.GILDED_PLATING, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CHAIN_MAIL, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.REINFORCED_IRON_PLATING, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CUT_LEATHER, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(COPPER_PLATING, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(GILDED_PLATING, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CHAIN_MAIL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(REINFORCED_IRON_PLATING, ModelTemplates.FLAT_ITEM);
 
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.DRACONIAN_EDGE);
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.SKY_FRACTURE);
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.SCYLLA);
+        this.generateWithCustomHandModel(itemModelGenerators, DRACONIAN_EDGE);
+        this.generateWithCustomHandModel(itemModelGenerators, SKY_FRACTURE);
+        this.generateWithCustomHandModel(itemModelGenerators, SCYLLA);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.INFERNAL_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.ABYSSOPALEGIC_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.FRACTURED_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.AERIALITE_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CRYSTALLISED_AFFINITY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(INFERNAL_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ABYSSOPALEGIC_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(FRACTURED_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(AERIALITE_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CRYSTALLISED_AFFINITY, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateBow(LONGBOW);
+        itemModelGenerators.generateFlatItem(FROST_ARROW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(EXPLOSIVE_ARROW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(RICOCHET_ARROW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MAGIC_ARROW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ECHO_ARROW, ModelTemplates.FLAT_ITEM);
     }
 
     /** Generates the 16x16 GUI model and allows for a custom handheld model to be used. Append "_handheld" to assign the desired model JSON.

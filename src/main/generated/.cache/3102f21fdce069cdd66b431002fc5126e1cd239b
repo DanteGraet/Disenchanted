@@ -2,6 +2,7 @@
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/disenchanted/tags/item/advancement_disabler.json
 b83af53985b201ed53b21080c601a86b3fef81c9 data/disenchanted/tags/item/all_tools_and_weapons.json
 e6070fdc69b5ab1203b2199195d8341552d89c5f data/disenchanted/tags/item/armor_plating.json
+d8c05405fd3debc8b9b0f8e791dc023742b2cf48 data/disenchanted/tags/item/arrows.json
 b7cd9e6be493e4ea71ebc878ab84a8e049d52ec5 data/disenchanted/tags/item/chainmail_armor.json
 3fa06a06f5199d32c47c428435527b7ba699854d data/disenchanted/tags/item/copper_armor.json
 419763ee2748a9edcc6cb3f63c61f66843ebea26 data/disenchanted/tags/item/copper_tools.json
@@ -23,6 +24,7 @@ baa945891fb26c58a4e6cc3fd9400b1f5c5c80ff data/disenchanted/tags/item/golden_weap
 bed5a18f57d0945112c5c4d217b88a533d38f3c1 data/disenchanted/tags/item/netherite_weapons.json
 6cd0ccb7d9c99b98bb732426a466e60d8965a760 data/disenchanted/tags/item/obtainable_spawn_eggs.json
 7b16f719d4e3360f032782a2684eada66b0dfdd0 data/disenchanted/tags/item/other_tools.json
+71b622360dfc5898bad8a95bb273306f2dcd33cc data/disenchanted/tags/item/prickly.json
 e77404ea8da36ad9b69e4605b8cd855b9bf9af5e data/disenchanted/tags/item/saplings.json
 e475e4090cb85f8c0006e7b2f2522ac64c75f2d3 data/disenchanted/tags/item/shells.json
 5a00420ce0332d7b28ed1b1fb94b32396be1df59 data/disenchanted/tags/item/stone_tools.json
@@ -31,3 +33,4 @@ ece78a0091c9631d397025c2d9444834f36d86d1 data/disenchanted/tags/item/tablet_frag
 81a1c03b174419d5c04d00c2c618429fc5926905 data/disenchanted/tags/item/unbreakable.json
 8fe3b2a0da50d087b26cf0aad73d4bab09759d49 data/disenchanted/tags/item/wooden_tools.json
 87f547374127c0adbdda6f1b771c03439b269440 data/disenchanted/tags/item/wooden_weapons.json
+306010873a96b68e5c65a5f3da385215b769e5c3 data/minecraft/tags/item/arrows.json

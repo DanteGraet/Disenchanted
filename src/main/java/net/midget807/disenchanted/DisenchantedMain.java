@@ -9,6 +9,7 @@ import net.midget807.disenchanted.event.LootTableListener;
 import net.midget807.disenchanted.event.UseBlockListener;
 import net.midget807.disenchanted.item.MaceCooldownEvents;
 import net.midget807.disenchanted.item.RitualManager;
+import net.midget807.disenchanted.registry.DisenchantedDamageTypes;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItemGroups;
@@ -45,6 +46,7 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedRecipe.registerModRecipes();
 		DisenchantedRecipeBookCategories.registerModRecipeCategories();
 		DisenchantedEntities.registerModEntities();
+		DisenchantedDamageTypes.registerDamageTypes();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();

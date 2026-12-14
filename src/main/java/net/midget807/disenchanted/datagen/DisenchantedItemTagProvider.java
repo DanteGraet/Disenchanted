@@ -4,10 +4,12 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
+import static net.midget807.disenchanted.registry.DisenchantedItems.*;
 import static net.midget807.disenchanted.util.DisenchantedTags.Items.*;
 
 public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
@@ -21,51 +23,51 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         tag(EMPTY_TAG);
 
         tag(DIAMOND_SMITHING_UPGRADE_TEMPLATES).add(
-                DisenchantedItems.getResourceKey(DisenchantedItems.OVERWORLD_TABLET)
+                getResourceKey(OVERWORLD_TABLET)
         );
 
         tag(TABLET_FRAGMENTS).add(
-                DisenchantedItems.getResourceKey(DisenchantedItems.HARVEST_TABLET_FRAGMENT),
-                DisenchantedItems.getResourceKey(DisenchantedItems.VAULT_TABLET_FRAGMENT),
-                DisenchantedItems.getResourceKey(DisenchantedItems.FORTRESS_TABLET_FRAGMENT),
-                DisenchantedItems.getResourceKey(DisenchantedItems.BASTION_TABLET_FRAGMENT)
+                getResourceKey(HARVEST_TABLET_FRAGMENT),
+                getResourceKey(VAULT_TABLET_FRAGMENT),
+                getResourceKey(FORTRESS_TABLET_FRAGMENT),
+                getResourceKey(BASTION_TABLET_FRAGMENT)
         );
 
         tag(SAPLINGS).add(
-                DisenchantedItems.getResourceKey(Items.OAK_SAPLING),
-                DisenchantedItems.getResourceKey(Items.SPRUCE_SAPLING),
-                DisenchantedItems.getResourceKey(Items.BIRCH_SAPLING),
-                DisenchantedItems.getResourceKey(Items.JUNGLE_SAPLING),
-                DisenchantedItems.getResourceKey(Items.ACACIA_SAPLING),
-                DisenchantedItems.getResourceKey(Items.DARK_OAK_SAPLING),
-                DisenchantedItems.getResourceKey(Items.CHERRY_SAPLING),
-                DisenchantedItems.getResourceKey(Items.PALE_OAK_SAPLING),
-                DisenchantedItems.getResourceKey(Items.POPLAR_SAPLING),
-                DisenchantedItems.getResourceKey(Items.MANGROVE_PROPAGULE)
+                getResourceKey(Items.OAK_SAPLING),
+                getResourceKey(Items.SPRUCE_SAPLING),
+                getResourceKey(Items.BIRCH_SAPLING),
+                getResourceKey(Items.JUNGLE_SAPLING),
+                getResourceKey(Items.ACACIA_SAPLING),
+                getResourceKey(Items.DARK_OAK_SAPLING),
+                getResourceKey(Items.CHERRY_SAPLING),
+                getResourceKey(Items.PALE_OAK_SAPLING),
+                getResourceKey(Items.POPLAR_SAPLING),
+                getResourceKey(Items.MANGROVE_PROPAGULE)
         );
 
         tag(SHELLS).add(
-                DisenchantedItems.getResourceKey(Items.ARMADILLO_SCUTE),
-                DisenchantedItems.getResourceKey(Items.TURTLE_SCUTE),
-                DisenchantedItems.getResourceKey(Items.NAUTILUS_SHELL)
+                getResourceKey(Items.ARMADILLO_SCUTE),
+                getResourceKey(Items.TURTLE_SCUTE),
+                getResourceKey(Items.NAUTILUS_SHELL)
         );
 
         tag(OBTAINABLE_SPAWN_EGGS).add(
-                DisenchantedItems.getResourceKey(Items.PIG_SPAWN_EGG),
-                DisenchantedItems.getResourceKey(Items.CHICKEN_SPAWN_EGG),
-                DisenchantedItems.getResourceKey(Items.COW_SPAWN_EGG),
-                DisenchantedItems.getResourceKey(Items.SHEEP_SPAWN_EGG),
-                DisenchantedItems.getResourceKey(Items.HORSE_SPAWN_EGG),
-                DisenchantedItems.getResourceKey(Items.VILLAGER_SPAWN_EGG)
+                getResourceKey(Items.PIG_SPAWN_EGG),
+                getResourceKey(Items.CHICKEN_SPAWN_EGG),
+                getResourceKey(Items.COW_SPAWN_EGG),
+                getResourceKey(Items.SHEEP_SPAWN_EGG),
+                getResourceKey(Items.HORSE_SPAWN_EGG),
+                getResourceKey(Items.VILLAGER_SPAWN_EGG)
 
         );
 
         tag(ARMOR_PLATING).add(
-                DisenchantedItems.getResourceKey(DisenchantedItems.CUT_LEATHER),
-                DisenchantedItems.getResourceKey(DisenchantedItems.CHAIN_MAIL),
-                DisenchantedItems.getResourceKey(DisenchantedItems.COPPER_PLATING),
-                DisenchantedItems.getResourceKey(DisenchantedItems.GILDED_PLATING),
-                DisenchantedItems.getResourceKey(DisenchantedItems.REINFORCED_IRON_PLATING)
+                getResourceKey(CUT_LEATHER),
+                getResourceKey(CHAIN_MAIL),
+                getResourceKey(COPPER_PLATING),
+                getResourceKey(GILDED_PLATING),
+                getResourceKey(REINFORCED_IRON_PLATING)
         );
 
         tag(UNBREAKABLE)
@@ -93,137 +95,137 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(OTHER_TOOLS);
 
         tag(WOODEN_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.WOODEN_AXE),
-                DisenchantedItems.getResourceKey(Items.WOODEN_HOE),
-                DisenchantedItems.getResourceKey(Items.WOODEN_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.WOODEN_SHOVEL)
+                getResourceKey(Items.WOODEN_AXE),
+                getResourceKey(Items.WOODEN_HOE),
+                getResourceKey(Items.WOODEN_PICKAXE),
+                getResourceKey(Items.WOODEN_SHOVEL)
         );
         tag(STONE_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.STONE_AXE),
-                DisenchantedItems.getResourceKey(Items.STONE_HOE),
-                DisenchantedItems.getResourceKey(Items.STONE_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.STONE_SHOVEL)
+                getResourceKey(Items.STONE_AXE),
+                getResourceKey(Items.STONE_HOE),
+                getResourceKey(Items.STONE_PICKAXE),
+                getResourceKey(Items.STONE_SHOVEL)
         );
         tag(COPPER_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.COPPER_AXE),
-                DisenchantedItems.getResourceKey(Items.COPPER_HOE),
-                DisenchantedItems.getResourceKey(Items.COPPER_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.COPPER_SHOVEL)
+                getResourceKey(Items.COPPER_AXE),
+                getResourceKey(Items.COPPER_HOE),
+                getResourceKey(Items.COPPER_PICKAXE),
+                getResourceKey(Items.COPPER_SHOVEL)
         );
         tag(GOLDEN_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.GOLDEN_AXE),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_HOE),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_SHOVEL)
+                getResourceKey(Items.GOLDEN_AXE),
+                getResourceKey(Items.GOLDEN_HOE),
+                getResourceKey(Items.GOLDEN_PICKAXE),
+                getResourceKey(Items.GOLDEN_SHOVEL)
         );
         tag(IRON_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.IRON_AXE),
-                DisenchantedItems.getResourceKey(Items.IRON_HOE),
-                DisenchantedItems.getResourceKey(Items.IRON_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.IRON_SHOVEL)
+                getResourceKey(Items.IRON_AXE),
+                getResourceKey(Items.IRON_HOE),
+                getResourceKey(Items.IRON_PICKAXE),
+                getResourceKey(Items.IRON_SHOVEL)
         );
         tag(DIAMOND_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.DIAMOND_AXE),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_HOE),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_SHOVEL)
+                getResourceKey(Items.DIAMOND_AXE),
+                getResourceKey(Items.DIAMOND_HOE),
+                getResourceKey(Items.DIAMOND_PICKAXE),
+                getResourceKey(Items.DIAMOND_SHOVEL)
         );
         tag(NETHERITE_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.NETHERITE_AXE),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_HOE),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_SHOVEL)
+                getResourceKey(Items.NETHERITE_AXE),
+                getResourceKey(Items.NETHERITE_HOE),
+                getResourceKey(Items.NETHERITE_PICKAXE),
+                getResourceKey(Items.NETHERITE_SHOVEL)
         );
 
         tag(WOODEN_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.WOODEN_SWORD),
-                DisenchantedItems.getResourceKey(Items.WOODEN_SPEAR)
+                getResourceKey(Items.WOODEN_SWORD),
+                getResourceKey(Items.WOODEN_SPEAR)
         );
         tag(STONE_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.STONE_SWORD),
-                DisenchantedItems.getResourceKey(Items.STONE_SPEAR)
+                getResourceKey(Items.STONE_SWORD),
+                getResourceKey(Items.STONE_SPEAR)
         );
         tag(COPPER_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.COPPER_SWORD),
-                DisenchantedItems.getResourceKey(Items.COPPER_SPEAR)
+                getResourceKey(Items.COPPER_SWORD),
+                getResourceKey(Items.COPPER_SPEAR)
         );
         tag(GOLDEN_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.GOLDEN_SWORD),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_SPEAR)
+                getResourceKey(Items.GOLDEN_SWORD),
+                getResourceKey(Items.GOLDEN_SPEAR)
         );
         tag(IRON_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.IRON_SWORD),
-                DisenchantedItems.getResourceKey(Items.IRON_SPEAR)
+                getResourceKey(Items.IRON_SWORD),
+                getResourceKey(Items.IRON_SPEAR)
         );
         tag(DIAMOND_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.DIAMOND_SWORD),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_SPEAR)
+                getResourceKey(Items.DIAMOND_SWORD),
+                getResourceKey(Items.DIAMOND_SPEAR)
         );
         tag(NETHERITE_WEAPONS).add(
-                DisenchantedItems.getResourceKey(Items.NETHERITE_SWORD),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_SPEAR)
+                getResourceKey(Items.NETHERITE_SWORD),
+                getResourceKey(Items.NETHERITE_SPEAR)
         );
 
         tag(LEATHER_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.LEATHER_BOOTS),
-                DisenchantedItems.getResourceKey(Items.LEATHER_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.LEATHER_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.LEATHER_HELMET)
+                getResourceKey(Items.LEATHER_BOOTS),
+                getResourceKey(Items.LEATHER_LEGGINGS),
+                getResourceKey(Items.LEATHER_CHESTPLATE),
+                getResourceKey(Items.LEATHER_HELMET)
         );
         tag(CHAINMAIL_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.CHAINMAIL_BOOTS),
-                DisenchantedItems.getResourceKey(Items.CHAINMAIL_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.CHAINMAIL_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.CHAINMAIL_HELMET)
+                getResourceKey(Items.CHAINMAIL_BOOTS),
+                getResourceKey(Items.CHAINMAIL_LEGGINGS),
+                getResourceKey(Items.CHAINMAIL_CHESTPLATE),
+                getResourceKey(Items.CHAINMAIL_HELMET)
         );
         tag(COPPER_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.COPPER_BOOTS),
-                DisenchantedItems.getResourceKey(Items.COPPER_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.COPPER_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.COPPER_HELMET)
+                getResourceKey(Items.COPPER_BOOTS),
+                getResourceKey(Items.COPPER_LEGGINGS),
+                getResourceKey(Items.COPPER_CHESTPLATE),
+                getResourceKey(Items.COPPER_HELMET)
         );
         tag(GOLDEN_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.GOLDEN_BOOTS),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_HELMET)
+                getResourceKey(Items.GOLDEN_BOOTS),
+                getResourceKey(Items.GOLDEN_LEGGINGS),
+                getResourceKey(Items.GOLDEN_CHESTPLATE),
+                getResourceKey(Items.GOLDEN_HELMET)
         );
         tag(IRON_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.IRON_BOOTS),
-                DisenchantedItems.getResourceKey(Items.IRON_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.IRON_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.IRON_HELMET)
+                getResourceKey(Items.IRON_BOOTS),
+                getResourceKey(Items.IRON_LEGGINGS),
+                getResourceKey(Items.IRON_CHESTPLATE),
+                getResourceKey(Items.IRON_HELMET)
         );
         tag(DIAMOND_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.DIAMOND_BOOTS),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_HELMET)
+                getResourceKey(Items.DIAMOND_BOOTS),
+                getResourceKey(Items.DIAMOND_LEGGINGS),
+                getResourceKey(Items.DIAMOND_CHESTPLATE),
+                getResourceKey(Items.DIAMOND_HELMET)
         );
         tag(NETHERITE_ARMOR).add(
-                DisenchantedItems.getResourceKey(Items.NETHERITE_BOOTS),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_LEGGINGS),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_CHESTPLATE),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_HELMET)
+                getResourceKey(Items.NETHERITE_BOOTS),
+                getResourceKey(Items.NETHERITE_LEGGINGS),
+                getResourceKey(Items.NETHERITE_CHESTPLATE),
+                getResourceKey(Items.NETHERITE_HELMET)
         );
         tag(OTHER_TOOLS).add(
-                DisenchantedItems.getResourceKey(Items.BOW),
-                DisenchantedItems.getResourceKey(Items.BRUSH),
-                DisenchantedItems.getResourceKey(Items.CARROT_ON_A_STICK),
-                DisenchantedItems.getResourceKey(Items.CROSSBOW),
-                DisenchantedItems.getResourceKey(Items.FISHING_ROD),
-                DisenchantedItems.getResourceKey(Items.FLINT_AND_STEEL),
-                DisenchantedItems.getResourceKey(Items.MACE),
-                DisenchantedItems.getResourceKey(Items.SHEARS),
-                DisenchantedItems.getResourceKey(Items.SHIELD),
-                DisenchantedItems.getResourceKey(Items.TRIDENT),
-                DisenchantedItems.getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
+                getResourceKey(Items.BOW),
+                getResourceKey(Items.BRUSH),
+                getResourceKey(Items.CARROT_ON_A_STICK),
+                getResourceKey(Items.CROSSBOW),
+                getResourceKey(Items.FISHING_ROD),
+                getResourceKey(Items.FLINT_AND_STEEL),
+                getResourceKey(Items.MACE),
+                getResourceKey(Items.SHEARS),
+                getResourceKey(Items.SHIELD),
+                getResourceKey(Items.TRIDENT),
+                getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
         );
 
         tag(MYTHICS).add(
-                DisenchantedItems.getResourceKey(DisenchantedItems.SCYLLA),
-                DisenchantedItems.getResourceKey(DisenchantedItems.DRACONIAN_EDGE),
-                DisenchantedItems.getResourceKey(DisenchantedItems.SKY_FRACTURE)
+                getResourceKey(SCYLLA),
+                getResourceKey(DRACONIAN_EDGE),
+                getResourceKey(SKY_FRACTURE)
         );
 
         tag(ALL_TOOLS_AND_WEAPONS)
@@ -245,6 +247,25 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(MYTHICS)
         ;
 
+        tag(ARROWS)
+                .add(
+                        getResourceKey(FROST_ARROW),
+                        getResourceKey(EXPLOSIVE_ARROW),
+                        getResourceKey(WARP_ARROW),
+                        getResourceKey(RICOCHET_ARROW),
+                        getResourceKey(MAGIC_ARROW),
+                        getResourceKey(ECHO_ARROW)
+                );
+        tag(ItemTags.ARROWS)
+                .addTag(ARROWS);
+        tag(PRICKLY)
+                .add(
+                        getResourceKey(Items.CACTUS),
+                        getResourceKey(Items.SWEET_BERRIES),
+                        getResourceKey(Items.POINTED_DRIPSTONE)
+                )
+                .forceAddTag(ItemTags.SWORDS)
+                .forceAddTag(ItemTags.SPEARS);
     }
 
 }
