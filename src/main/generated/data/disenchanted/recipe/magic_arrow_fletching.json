@@ -1,0 +1,9 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:lapis_lazuli",
+  "addition2": "minecraft:ender_pearl",
+  "base": "minecraft:spectral_arrow",
+  "result": {
+    "id": "disenchanted:magic_arrow"
+  }
+}
