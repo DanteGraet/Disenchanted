@@ -2,6 +2,7 @@ package net.midget807.disenchanted.event;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.component.BypassedAttributeTooltip;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.util.DisenchantedTags;
@@ -11,6 +12,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -788,6 +790,10 @@ public class DefaultItemComponentListener {
                 builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
                         .withHidden(DataComponents.UNBREAKABLE, true)
         );
+
+        builder.set(DisenchantedDataComponents.BYPASSED_ATTRIBUTE_TOOLTIP, BypassedAttributeTooltip.create(List.of(
+                Component.literal("+12.5% Pufferfish Resistance").withColor(TextColor.BLUE)
+        )));
     }
 
     private static void modifyChainmailLeggings(DataComponentMap.Builder builder) {
@@ -826,6 +832,10 @@ public class DefaultItemComponentListener {
                 builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
                         .withHidden(DataComponents.UNBREAKABLE, true)
         );
+
+        builder.set(DisenchantedDataComponents.BYPASSED_ATTRIBUTE_TOOLTIP, BypassedAttributeTooltip.create(List.of(
+                Component.literal("+12.5% Pufferfish Resistance").withColor(TextColor.BLUE)
+        )));
     }
 
 
@@ -865,6 +875,10 @@ public class DefaultItemComponentListener {
                 builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
                         .withHidden(DataComponents.UNBREAKABLE, true)
         );
+
+        builder.set(DisenchantedDataComponents.BYPASSED_ATTRIBUTE_TOOLTIP, BypassedAttributeTooltip.create(List.of(
+                Component.literal("+12.5% Pufferfish Resistance").withColor(TextColor.BLUE)
+        )));
     }
 
     private static void modifyChainmailHelmet(DataComponentMap.Builder builder) {
@@ -882,6 +896,10 @@ public class DefaultItemComponentListener {
                 builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
                         .withHidden(DataComponents.UNBREAKABLE, true)
         );
+
+        builder.set(DisenchantedDataComponents.BYPASSED_ATTRIBUTE_TOOLTIP, BypassedAttributeTooltip.create(List.of(
+                Component.literal("+12.5% Pufferfish Resistance").withColor(TextColor.BLUE)
+        )));
     }
 
     //Iron Armour

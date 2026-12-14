@@ -27,8 +27,16 @@ public abstract class ItemStackMixin implements DataComponentHolder, ItemInstanc
     @Shadow
     public abstract <T extends TooltipProvider> void addToTooltip(DataComponentType<T> type, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> consumer, TooltipFlag flag);
 
+    @Shadow
+    public abstract <T> void addToTooltip(DataComponentType<T> type, TooltipProvider.Getter<T> tooltipGetter, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> consumer, TooltipFlag flag);
+
     @Inject(method = "addDetailsToTooltip", at = @At("HEAD"))
     private void disenchanted$addExpandableTooltipComponent(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
         this.addToTooltip(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, context, display, builder, tooltipFlag);
+    }
+
+    @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addAttributeTooltips(Ljava/util/function/Consumer;Lnet/minecraft/world/item/component/TooltipDisplay;Lnet/minecraft/world/entity/player/Player;)V", shift = At.Shift.AFTER))
+    private void disenchanted$addExtraBypassedAttributes(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
+        this.addToTooltip(DisenchantedDataComponents.BYPASSED_ATTRIBUTE_TOOLTIP, context, display, builder, tooltipFlag);
     }
 }
