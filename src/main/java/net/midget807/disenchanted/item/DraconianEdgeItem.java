@@ -1,8 +1,10 @@
 package net.midget807.disenchanted.item;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -168,6 +170,12 @@ public class DraconianEdgeItem extends Item {
 
         if (itemStack.getEnchantments().getLevel(fire_aspect) != 2) {
             itemStack.enchant(fire_aspect, 2);
+        }
+
+        Component defaultName = itemStack.getItem().components().get(DataComponents.CUSTOM_NAME);
+
+        if (defaultName != null && !defaultName.equals(itemStack.get(DataComponents.CUSTOM_NAME))) {
+            itemStack.set(DataComponents.CUSTOM_NAME, defaultName);
         }
     }
 

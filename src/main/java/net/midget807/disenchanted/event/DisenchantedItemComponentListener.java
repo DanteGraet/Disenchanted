@@ -154,6 +154,7 @@ public class DisenchantedItemComponentListener {
         );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.REPAIR_COST, 999);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("『").withColor(0xD80A0A),
@@ -251,6 +252,7 @@ public class DisenchantedItemComponentListener {
         );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.REPAIR_COST, 999);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("『").withColor(0x0000AA),
@@ -350,6 +352,7 @@ public class DisenchantedItemComponentListener {
         );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.REPAIR_COST, 999);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("『").withColor(0x5555FF),
