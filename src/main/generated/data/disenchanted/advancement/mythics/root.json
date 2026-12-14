@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_diamond": {
+    "has_amethyst": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond"
+            "items": "minecraft:amethyst_shard"
           }
         ]
       },
@@ -27,7 +27,7 @@
   },
   "requirements": [
     [
-      "has_diamond"
+      "has_amethyst"
     ]
   ],
   "sends_telemetry_event": true

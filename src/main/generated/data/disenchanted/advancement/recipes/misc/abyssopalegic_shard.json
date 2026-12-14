@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_affinity": {
+    "has_amethyst": {
       "conditions": {
         "items": [
           {
-            "items": "disenchanted:crystallised_affinity"
+            "items": "minecraft:amethyst_shard"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_affinity"
+      "has_amethyst"
     ]
   ],
   "rewards": {

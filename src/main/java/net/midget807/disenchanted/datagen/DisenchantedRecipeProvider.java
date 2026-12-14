@@ -255,19 +255,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("CN ")
                         .define('H',Ingredient.of(Items.HEART_OF_THE_SEA))
                         .define('N',Ingredient.of(Items.NAUTILUS_SHELL))
-                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
-                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
-                        .save(this.output);
-
-                this.shaped(RecipeCategory.MISC, DisenchantedItems.AERIALITE_SHARD, 1)
-                        .group("equipment")
-                        .pattern(" NC")
-                        .pattern("NHN")
-                        .pattern("CN ")
-                        .define('H',Ingredient.of(Items.HEAVY_CORE))
-                        .define('N',Ingredient.of(Items.GHAST_TEAR))
-                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
-                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .define('C',Ingredient.of(Items.AMETHYST_SHARD))
+                        .unlockedBy("has_amethyst", this.has(Items.AMETHYST_SHARD))
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, DisenchantedItems.FRACTURED_SHARD, 1)
@@ -277,8 +266,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("CN ")
                         .define('H',Ingredient.of(Items.NETHER_STAR))
                         .define('N',Ingredient.of(Items.ECHO_SHARD))
-                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
-                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .define('C',Ingredient.of(Items.AMETHYST_SHARD))
+                        .unlockedBy("has_amethyst", this.has(Items.AMETHYST_SHARD))
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, DisenchantedItems.INFERNAL_SHARD, 1)
@@ -288,8 +277,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("CN ")
                         .define('H',Ingredient.of(Items.WITHER_SKELETON_SKULL))
                         .define('N',Ingredient.of(Items.NETHERITE_SCRAP))
-                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
-                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .define('C',Ingredient.of(Items.AMETHYST_SHARD))
+                        .unlockedBy("has_amethyst", this.has(Items.AMETHYST_SHARD))
                         .save(this.output);
 
             }
