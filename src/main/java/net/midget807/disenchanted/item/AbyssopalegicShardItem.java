@@ -41,13 +41,6 @@ public class AbyssopalegicShardItem extends Item {
 
                         Component message = Component.literal("The Abyssal Depths stay dormant; its power has already manifested.").withColor(0x5555FF);
 
-                        //this would spam everyone in chat and not just the holder?
-                        //presumably, for a fail message, it should just alert the holder
-
-                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                        //    p.sendSystemMessage(message);
-                        //}
-
                         player.sendSystemMessage(message);
 
                         serverLevel.playSound(
@@ -66,22 +59,24 @@ public class AbyssopalegicShardItem extends Item {
                 RitualManager.start(serverLevel, pos, ShardType.ABYSSOPALEGIC,
                         player != null ? player.getName().getString() : "unknown");
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.ELDER_GUARDIAN_CURSE,
-                        SoundSource.MASTER,
-                        1.0F,
-                        1.0F
-                );
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.END_PORTAL_SPAWN,
-                        SoundSource.MASTER,
-                        0.25F,
-                        0.8F
-                );
+                for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.ELDER_GUARDIAN_CURSE,
+                            SoundSource.MASTER,
+                            1.0F,
+                            1.0F
+                    );
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.END_PORTAL_SPAWN,
+                            SoundSource.MASTER,
+                            0.25F,
+                            0.8F
+                    );
+                }
                 serverLevel.sendParticles(
                         ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
                         pos.getX() + 0.5,
@@ -149,23 +144,24 @@ public class AbyssopalegicShardItem extends Item {
 
         serverLevel.addFreshEntity(itemEntity);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.END_PORTAL_SPAWN,
-                SoundSource.MASTER,
-                1.0F,
-                0.8F
-        );
-
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.TOTEM_USE,
-                SoundSource.MASTER,
-                1.0F,
-                0.5F
-        );
+        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.END_PORTAL_SPAWN,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.8F
+            );
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.TOTEM_USE,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.5F
+            );
+        }
 
         serverLevel.sendParticles(
                 ParticleTypes.SOUL,

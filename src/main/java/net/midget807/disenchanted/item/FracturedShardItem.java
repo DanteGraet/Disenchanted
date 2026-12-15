@@ -41,23 +41,16 @@ public class FracturedShardItem extends Item {
 
                         Component message = Component.literal("The Heavens remain silent; its power has already manifested.").withColor(0x55FFFF);
 
-                        //this would spam everyone in chat and not just the holder?
-                        //presumably, for a fail message, it should just alert the holder
-
-                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                        //    p.sendSystemMessage(message);
-                        //}
-
                         player.sendSystemMessage(message);
 
-                        serverLevel.playSound(
-                                null,
-                                pos,
-                                SoundEvents.ALLAY_HURT,
-                                SoundSource.BLOCKS,
-                                0.4F,
-                                0.5F
-                        );
+                            serverLevel.playSound(
+                                    null,
+                                    pos,
+                                    SoundEvents.ALLAY_HURT,
+                                    SoundSource.BLOCKS,
+                                    0.4F,
+                                    0.5F
+                            );
 
                     }
                     return InteractionResult.FAIL;
@@ -152,23 +145,24 @@ public class FracturedShardItem extends Item {
 
         serverLevel.addFreshEntity(itemEntity);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.END_PORTAL_SPAWN,
-                SoundSource.MASTER,
-                1.0F,
-                0.8F
-        );
-
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.TOTEM_USE,
-                SoundSource.MASTER,
-                1.0F,
-                0.5F
-        );
+        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.END_PORTAL_SPAWN,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.8F
+            );
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.TOTEM_USE,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.5F
+            );
+        }
 
         serverLevel.sendParticles(
                 ParticleTypes.SOUL,

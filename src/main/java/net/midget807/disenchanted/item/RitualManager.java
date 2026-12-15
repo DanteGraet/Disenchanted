@@ -73,7 +73,7 @@ public class RitualManager {
 
         ANNOUNCEMENTS.add(new Announcement(
                 level.dimension().toString(),
-                level.getGameTime() + 20 * 5,   // 5 seconds from now
+                level.getGameTime() + 20 * 5,
                 safeName + " has started a mythic summoning ritual at "
                         + pos.getX() + ", " + pos.getY() + ", " + pos.getZ()));
     }
@@ -201,7 +201,7 @@ public class RitualManager {
 
         type.finish(level, ritual.pos());
 
-        Component message = Component.literal(type.completeMessage()).withColor(0xAA0000);
+        Component message = Component.literal(type.completeMessage()).withColor(0xFFAA00);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             p.sendSystemMessage(message);
         }

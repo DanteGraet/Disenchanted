@@ -2,6 +2,7 @@ package net.midget807.disenchanted.item;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,7 +44,7 @@ public class ScyllaItem extends TridentItem {
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
         super.hurtEnemy(itemStack, mob, attacker);
-        //Poison application on hit
+
         mob.addEffect(
                 new MobEffectInstance(
                         MobEffects.POISON,
@@ -96,6 +97,18 @@ public class ScyllaItem extends TridentItem {
                         SoundSource.MASTER,
                         1.25F,
                         1.0F
+                );
+
+                serverLevel.sendParticles(
+                        ParticleTypes.NAUTILUS,
+                        mob.getX(),
+                        mob.getY() + 1.0,
+                        mob.getZ(),
+                        25,
+                        1.0,
+                        0.5,
+                        1.0,
+                        0.03
                 );
 
             }

@@ -2,6 +2,7 @@ package net.midget807.disenchanted.item;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -36,6 +38,30 @@ import java.util.UUID;
 public class DraconianEdgeItem extends Item {
     public DraconianEdgeItem(Properties properties) {
         super(properties.stacksTo(1));
+    }
+
+    private static final double SHATTERCRY_RADIUS = 7.0;
+
+    private static void drawCircle(ServerLevel level, ParticleOptions particle,
+                                   double cx, double cy, double cz, double radius, int points) {
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            double x = cx + Math.cos(angle) * radius;
+            double z = cz + Math.sin(angle) * radius;
+
+            level.sendParticles(particle, x, cy, z, 3, 0, 0, 0, 0);
+        }
+    }
+
+    private static void spawnRing(ServerLevel level, ParticleOptions particle,
+                                  double cx, double cy, double cz, int points, double speed) {
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            double dx = Math.cos(angle);
+            double dz = Math.sin(angle);
+
+            level.sendParticles(particle, cx, cy, cz, 0, dx, 0, dz, speed);
+        }
     }
 
     @Override
@@ -135,6 +161,12 @@ public class DraconianEdgeItem extends Item {
                         count, 0.4, 0,0.7, 0.04
                 );
 
+                if (level.getGameTime() % 4 == 0) {
+                    drawCircle(level, ParticleTypes.FLAME,
+                            owner.getX(), owner.getY() + 0.1, owner.getZ(),
+                            SHATTERCRY_RADIUS, 48);
+                }
+
                 if (elapsed == 1) {
                     owner.level().playSound(
                             null,
@@ -180,12 +212,18 @@ public class DraconianEdgeItem extends Item {
     }
 
     private void shockwave(ServerLevel serverLevel, Player player, ItemStack stack){
-        AABB area = player.getBoundingBox().inflate(7.0);
+        AABB area = player.getBoundingBox().inflate(SHATTERCRY_RADIUS);
         List<LivingEntity> targets = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
                 area,
-                e -> e != player && e.distanceTo(player) <= 7.0
+                e -> e != player && e.distanceTo(player) <= SHATTERCRY_RADIUS
         );
+
+        double cx = player.getX();
+        double cy = player.getY();
+        double cz = player.getZ();
+
+        spawnRing(serverLevel, ParticleTypes.FLAME, cx, cy, cz, 120, 1.25);
 
         DamageSource source = player.createDamageSource();
 

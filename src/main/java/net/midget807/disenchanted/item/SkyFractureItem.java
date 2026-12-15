@@ -4,6 +4,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -99,6 +100,17 @@ public class SkyFractureItem extends Item {
                             true,
                             true
                     )
+            );
+            serverLevel.sendParticles(
+                    ParticleTypes.ELECTRIC_SPARK,
+                    mob.getX(),
+                    mob.getY() + 1.5,
+                    mob.getZ(),
+                    25,
+                    1.0,
+                    0.5,
+                    1.0,
+                    0.03
             );
             attacker.addEffect(
                     new MobEffectInstance(

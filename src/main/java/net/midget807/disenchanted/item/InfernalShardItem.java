@@ -42,23 +42,16 @@ public class InfernalShardItem extends Item {
 
                         Component message = Component.literal("The Draconic Flame continues, unwavering; its power has already manifested.").withColor(0xAA0000);
 
-                        //this would spam everyone in chat and not just the holder?
-                        //presumably, for a fail message, it should just alert the holder
-
-                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                        //    p.sendSystemMessage(message);
-                        //}
-
                         player.sendSystemMessage(message);
 
                         serverLevel.playSound(
-                                null,
-                                pos,
-                                SoundEvents.ALLAY_HURT,
-                                SoundSource.BLOCKS,
-                                0.4F,
-                                0.5F
-                        );
+                                    null,
+                                    pos,
+                                    SoundEvents.ALLAY_HURT,
+                                    SoundSource.BLOCKS,
+                                    0.4F,
+                                    0.5F
+                            );
 
                     }
                     return InteractionResult.FAIL;
@@ -67,22 +60,24 @@ public class InfernalShardItem extends Item {
                 RitualManager.start(serverLevel, pos, ShardType.INFERNAL,
                         player != null ? player.getName().getString() : "unknown");
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.ENDER_DRAGON_GROWL,
-                        SoundSource.MASTER,
-                        1.0F,
-                        0.8F
-                );
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.END_PORTAL_SPAWN,
-                        SoundSource.MASTER,
-                        0.25F,
-                        0.8F
-                );
+                for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.ENDER_DRAGON_GROWL,
+                            SoundSource.MASTER,
+                            1.0F,
+                            0.8F
+                    );
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.END_PORTAL_SPAWN,
+                            SoundSource.MASTER,
+                            0.25F,
+                            0.8F
+                    );
+                }
                 serverLevel.sendParticles(
                         ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
                         pos.getX() + 0.5,
@@ -150,22 +145,25 @@ public class InfernalShardItem extends Item {
 
         serverLevel.addFreshEntity(itemEntity);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.END_PORTAL_SPAWN,
-                SoundSource.MASTER,
-                1.0F,
-                0.8F);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.TOTEM_USE,
-                SoundSource.MASTER,
-                1.0F,
-                0.5F
-        );
+        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.END_PORTAL_SPAWN,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.8F
+            );
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.TOTEM_USE,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.5F
+            );
+        }
 
         serverLevel.sendParticles(
                 ParticleTypes.SOUL,
