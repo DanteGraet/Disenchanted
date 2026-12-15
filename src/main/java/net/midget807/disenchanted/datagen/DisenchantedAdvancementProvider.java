@@ -46,7 +46,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
     private void generateMythicsAdvancements(HolderLookup.RegistryLookup<Item> items, HolderLookup.RegistryLookup<Block> blocks, Consumer<AdvancementHolder> output) {
         AdvancementHolder root = Advancement.Builder.advancement()
                 .rootDisplay(
-                        DisenchantedItems.CRYSTALLISED_AFFINITY,
+                        Items.AMETHYST_SHARD,
                         Component.translatable("advancements.disenchanted.mythics.root.title"),
                         Component.translatable("advancements.disenchanted.mythics.root.description"),
                         DisenchantedMain.id("gui/advancements/background/mythics"),

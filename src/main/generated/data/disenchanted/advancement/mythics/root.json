@@ -18,7 +18,7 @@
       "translate": "advancements.disenchanted.mythics.root.description"
     },
     "icon": {
-      "id": "disenchanted:crystallised_affinity"
+      "id": "minecraft:amethyst_shard"
     },
     "show_toast": false,
     "title": {
