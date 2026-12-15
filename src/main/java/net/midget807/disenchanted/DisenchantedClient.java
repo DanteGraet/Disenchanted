@@ -8,7 +8,6 @@ import net.midget807.disenchanted.entity.client.FrostArrowRenderer;
 import net.midget807.disenchanted.entity.client.MagicArrowRenderer;
 import net.midget807.disenchanted.entity.client.RicochetArrowRenderer;
 import net.midget807.disenchanted.entity.client.WarpArrowRenderer;
-import net.midget807.disenchanted.event.client.ClientRecipeSynchronizedListener;
 import net.midget807.disenchanted.particle.SonarPulseParticle;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
@@ -31,6 +30,5 @@ public class DisenchantedClient implements ClientModInitializer {
 
         ParticleProviderRegistry.getInstance().register(DisenchantedParticles.SONAR_PULSE, SonarPulseParticle.Provider::new);
 
-        ClientRecipeSynchronizedListener.execute();
     }
 }

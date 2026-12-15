@@ -43,10 +43,10 @@ public class FletchingCraftingRecipe implements FletchingRecipe {
     );
     public static final RecipeSerializer<FletchingCraftingRecipe> SERIALIZER = new RecipeSerializer<FletchingCraftingRecipe>(MAP_CODEC, STREAM_CODEC);
     protected final Recipe.CommonInfo commonInfo;
-    private final Ingredient base;
-    private final Optional<Ingredient> addition1;
-    private final Optional<Ingredient> addition2;
-    private final ItemStackTemplate result;
+    public final Ingredient base;
+    public final Optional<Ingredient> addition1;
+    public final Optional<Ingredient> addition2;
+    public final ItemStackTemplate result;
 
     public FletchingCraftingRecipe(Recipe.CommonInfo commonInfo, Ingredient base, Optional<Ingredient> addition1, Optional<Ingredient> addition2, ItemStackTemplate result) {
         this.commonInfo = commonInfo;
