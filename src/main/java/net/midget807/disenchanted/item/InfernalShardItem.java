@@ -40,11 +40,26 @@ public class InfernalShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.INFERNAL.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Draconic Flame continues, unwavering, it's power already manifested.").withColor(0xAA0000);
+                        Component message = Component.literal("The Draconic Flame continues, unwavering; its power has already manifested.").withColor(0xAA0000);
 
-                        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                            p.sendSystemMessage(message);
-                        }
+                        //this would spam everyone in chat and not just the holder?
+                        //presumably, for a fail message, it should just alert the holder
+
+                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        //    p.sendSystemMessage(message);
+                        //}
+
+                        player.sendSystemMessage(message);
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ALLAY_HURT,
+                                SoundSource.BLOCKS,
+                                0.4F,
+                                0.5F
+                        );
+
                     }
                     return InteractionResult.FAIL;
                 }

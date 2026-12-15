@@ -415,30 +415,57 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyAbyssopalegicShard(DataComponentMap.Builder builder) {
 
-        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.abyssopalegic_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
+                Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Scylla Fang").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
         )));
 
     }
 
     private static void modifyInfernalShard(DataComponentMap.Builder builder) {
 
-        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.infernal_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
+                Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Draconian Edge").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
         )));
 
     }
 
     private static void modifyFracturedShard(DataComponentMap.Builder builder) {
 
-        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.fractured_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
+                Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Sky Fracture").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
         )));
 
     }

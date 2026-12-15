@@ -39,11 +39,26 @@ public class FracturedShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Heavens remain silent, it's power already manifested.").withColor(0x55FFFF);
+                        Component message = Component.literal("The Heavens remain silent; its power has already manifested.").withColor(0x55FFFF);
 
-                        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                            p.sendSystemMessage(message);
-                        }
+                        //this would spam everyone in chat and not just the holder?
+                        //presumably, for a fail message, it should just alert the holder
+
+                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        //    p.sendSystemMessage(message);
+                        //}
+
+                        player.sendSystemMessage(message);
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ALLAY_HURT,
+                                SoundSource.BLOCKS,
+                                0.4F,
+                                0.5F
+                        );
+
                     }
                     return InteractionResult.FAIL;
                 }

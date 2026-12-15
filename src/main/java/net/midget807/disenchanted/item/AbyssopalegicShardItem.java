@@ -39,11 +39,26 @@ public class AbyssopalegicShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.ABYSSOPALEGIC.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Abyssal Depths stay dormant, it's power already manifested.").withColor(0x5555FF);
+                        Component message = Component.literal("The Abyssal Depths stay dormant; its power has already manifested.").withColor(0x5555FF);
 
-                        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
-                            p.sendSystemMessage(message);
-                        }
+                        //this would spam everyone in chat and not just the holder?
+                        //presumably, for a fail message, it should just alert the holder
+
+                        //for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        //    p.sendSystemMessage(message);
+                        //}
+
+                        player.sendSystemMessage(message);
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ALLAY_HURT,
+                                SoundSource.BLOCKS,
+                                0.4F,
+                                0.5F
+                        );
+
                     }
                     return InteractionResult.FAIL;
                 }

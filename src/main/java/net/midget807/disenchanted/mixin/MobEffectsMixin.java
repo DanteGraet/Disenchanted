@@ -37,18 +37,3 @@ public abstract class MobEffectsMixin {
 
 
 }
-
-
-/*
-
-holy shit that was a pain
-i gotta be real this is nothing like the other mixins ive done so far and the mixin
- tutorial was just not cutting it so i resorted to having a LLM babysit me and explain
-  pretty much every step to me, um, feel free to throw tomatos i deserve it.
-   but hey it works! baby's first mixinExtras
-   (it's great this shit is so overpowered like what do you mean i can modify a
-    specific arguement of a specific method the heck???)
-
-
-       anyway im off to go play sea of sorrow instead of properly test this because that dropped like 5 minutes ago
- */
