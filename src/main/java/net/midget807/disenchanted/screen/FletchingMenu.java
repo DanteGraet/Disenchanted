@@ -3,7 +3,7 @@ package net.midget807.disenchanted.screen;
 import net.midget807.disenchanted.recipe.FletchingRecipe;
 import net.midget807.disenchanted.recipe.FletchingRecipeInput;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
-import net.midget807.disenchanted.registry.DisenchantedRecipe;
+import net.midget807.disenchanted.registry.DisenchantedRecipes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -116,7 +116,7 @@ public class FletchingMenu extends ItemCombinerMenu {
         FletchingRecipeInput input = this.createRecipeInput();
         Optional<RecipeHolder<FletchingRecipe>> foundRecipe;
         if (this.level instanceof ServerLevel serverLevel) {
-            foundRecipe = serverLevel.recipeAccess().getRecipeFor(DisenchantedRecipe.FLETCHING_TYPE, input, serverLevel);
+            foundRecipe = serverLevel.recipeAccess().getRecipeFor(DisenchantedRecipes.FLETCHING_TYPE, input, serverLevel);
         } else {
             foundRecipe = Optional.empty();
         }

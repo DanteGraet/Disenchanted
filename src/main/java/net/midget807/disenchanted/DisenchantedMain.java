@@ -16,7 +16,7 @@ import net.midget807.disenchanted.registry.DisenchantedItemGroups;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
 import net.midget807.disenchanted.registry.DisenchantedParticles;
-import net.midget807.disenchanted.registry.DisenchantedRecipe;
+import net.midget807.disenchanted.registry.DisenchantedRecipes;
 import net.midget807.disenchanted.registry.DisenchantedRecipeBookCategories;
 import net.midget807.disenchanted.registry.DisenchantedStats;
 import net.minecraft.resources.Identifier;
@@ -44,7 +44,7 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedDataComponents.registerModDataComponents();
 		DisenchantedStats.registerModStats();
 		DisenchantedMenus.registerModMenus();
-		DisenchantedRecipe.registerModRecipes();
+		DisenchantedRecipes.registerModRecipes();
 		DisenchantedRecipeBookCategories.registerModRecipeCategories();
 		DisenchantedEntities.registerModEntities();
 		DisenchantedDamageTypes.registerModDamageTypes();

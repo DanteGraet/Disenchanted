@@ -1,7 +1,7 @@
 package net.midget807.disenchanted.recipe;
 
 import net.midget807.disenchanted.registry.DisenchantedRecipeBookCategories;
-import net.midget807.disenchanted.registry.DisenchantedRecipe;
+import net.midget807.disenchanted.registry.DisenchantedRecipes;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
@@ -14,7 +14,7 @@ import java.util.Optional;
 public interface FletchingRecipe extends Recipe<FletchingRecipeInput> {
     @Override
     default RecipeType<FletchingRecipe> getType() {
-        return DisenchantedRecipe.FLETCHING_TYPE;
+        return DisenchantedRecipes.FLETCHING_TYPE;
     }
 
     @Override

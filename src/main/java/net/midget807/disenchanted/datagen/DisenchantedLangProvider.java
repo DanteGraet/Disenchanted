@@ -95,6 +95,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addCustomArrowDesciption(translationBuilder, ECHO_ARROW, "Pulses in a block periodically, revealing nearby entities in a 16 block radius.");
 
         translationBuilder.add("death.attack.pufferfish", "%s was pricked to death by Pufferfish");
+
+        translationBuilder.add("jei.disenchanted.fletching", "Fletching");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>

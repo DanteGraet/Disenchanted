@@ -1,20 +1,17 @@
 package net.midget807.disenchanted.registry;
 
-import net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager;
 import net.midget807.disenchanted.DisenchantedMain;
-import net.midget807.disenchanted.mixin.RecipeManagerAccessor;
 import net.midget807.disenchanted.recipe.FletchingCraftingRecipe;
 import net.midget807.disenchanted.recipe.FletchingRecipe;
 import net.midget807.disenchanted.recipe.FletchingRecipeDisplay;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 
-public class DisenchantedRecipe {
+public class DisenchantedRecipes {
     public static final RecipeType<FletchingRecipe> FLETCHING_TYPE = registerType("fletching");
 
     public static <T extends Recipe<?>> RecipeType<T> registerType(String name) {
