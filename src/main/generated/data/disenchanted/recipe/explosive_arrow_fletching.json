@@ -1,0 +1,8 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:fire_charge",
+  "base": "minecraft:arrow",
+  "result": {
+    "id": "disenchanted:explosive_arrow"
+  }
+}

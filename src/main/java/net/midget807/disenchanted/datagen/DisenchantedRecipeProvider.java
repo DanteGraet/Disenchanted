@@ -49,11 +49,31 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlocks("has_feather", has(Items.FEATHER))
                         .unlocks("has_flint", has(Items.FLINT))
                         .save(this.output, DisenchantedMain.id(getItemName(Items.ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.ARROW), Ingredient.of(Items.GLOWSTONE_DUST), Items.SPECTRAL_ARROW, 1)
+                        .unlocks("has_arrow", this.has(Items.ARROW))
+                        .unlocks("has_glowstone_dust", has(Items.GLOWSTONE_DUST))
+                        .save(this.output, DisenchantedMain.id(getItemName(Items.SPECTRAL_ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.ARROW), Ingredient.of(Items.ICE), DisenchantedItems.FROST_ARROW, 1)
+                        .unlocks("has_arrow", this.has(Items.ARROW))
+                        .unlocks("has_ice", has(Items.ICE))
+                        .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.FROST_ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.ARROW), Ingredient.of(Items.FIRE_CHARGE), DisenchantedItems.EXPLOSIVE_ARROW, 1)
+                        .unlocks("has_arrow", this.has(Items.ARROW))
+                        .unlocks("has_fire_charge", has(Items.FIRE_CHARGE))
+                        .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.EXPLOSIVE_ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.ARROW), Ingredient.of(Items.SLIME_BALL), Ingredient.of(Items.SLIME_BALL), DisenchantedItems.RICOCHET_ARROW, 1)
+                        .unlocks("has_arrow", this.has(Items.ARROW))
+                        .unlocks("has_slime_ball", has(Items.SLIME_BALL))
+                        .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.RICOCHET_ARROW) + "_fletching").toString());
                 FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.SPECTRAL_ARROW), Ingredient.of(Items.LAPIS_LAZULI), Ingredient.of(Items.ENDER_PEARL), DisenchantedItems.MAGIC_ARROW, 1)
                         .unlocks("has_spectral_arrow", this.has(Items.SPECTRAL_ARROW))
                         .unlocks("has_lapis_lazuli", has(Items.LAPIS_LAZULI))
                         .unlocks("has_ender_pearl", has(Items.ENDER_PEARL))
                         .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.MAGIC_ARROW) + "_fletching").toString());
+                FletchingCraftingRecipeBuilder.fletching(Ingredient.of(Items.SPECTRAL_ARROW), Ingredient.of(Items.ECHO_SHARD), DisenchantedItems.ECHO_ARROW, 1)
+                        .unlocks("has_spectral_arrow", this.has(Items.SPECTRAL_ARROW))
+                        .unlocks("has_echo_shard", has(Items.ECHO_SHARD))
+                        .save(this.output, DisenchantedMain.id(getItemName(DisenchantedItems.ECHO_ARROW) + "_fletching").toString());
 
                 this.shapeless(RecipeCategory.MISC, Items.LEATHER, 1).requires(Items.RABBIT_HIDE, 2).unlockedBy("has_rabbit_hide", this.has(Items.RABBIT_HIDE)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, Items.STRING, 4).requires(ItemTags.WOOL).unlockedBy("has_wool", this.has(ItemTags.WOOL)).save(this.output);

@@ -180,6 +180,11 @@ public class RicochetArrow extends AbstractArrow {
             this.level().addParticle(ParticleTypes.CRIT, this.getX(), this.getY(), this.getZ(), 0.05, 0.05, 0.05);
         }
     }
+    public void spawnSplatParticles(int amount) {
+        for (int i = 0; i < amount; ++i) {
+            this.level().addParticle(ParticleTypes.ITEM_SLIME, this.getX(), this.getY(), this.getZ(), 0.05, 0.05, 0.05);
+        }
+    }
 
     @Override
     protected void onHit(HitResult hitResult) {
@@ -248,6 +253,7 @@ public class RicochetArrow extends AbstractArrow {
                 }
             }
             this.playSound(SoundEvents.SLIME_SQUISH, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
+            this.spawnSplatParticles(20);
         }
     }
 }

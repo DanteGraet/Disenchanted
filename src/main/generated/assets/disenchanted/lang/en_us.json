@@ -91,5 +91,7 @@
   "item.disenchanted.smithing_template.netherite_upgrade.ingredients": "Netherite Ingot",
   "item.disenchanted.underworld_tablet": "Underworld Tablet",
   "item.disenchanted.vault_tablet_fragment": "Vault Tablet Fragment",
-  "item.disenchanted.warp_arrow": "Warp Arrow"
+  "item.disenchanted.warp_arrow": "Warp Arrow",
+  "jei.disenchanted.fletching": "Fletching",
+  "sound.disenchanted.sonar_pulse": "Sonar pulses"
 }

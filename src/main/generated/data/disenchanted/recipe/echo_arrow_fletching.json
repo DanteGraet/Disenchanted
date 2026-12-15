@@ -1,0 +1,8 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:echo_shard",
+  "base": "minecraft:spectral_arrow",
+  "result": {
+    "id": "disenchanted:echo_arrow"
+  }
+}

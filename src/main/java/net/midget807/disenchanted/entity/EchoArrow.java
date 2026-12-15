@@ -3,10 +3,13 @@ package net.midget807.disenchanted.entity;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.midget807.disenchanted.registry.DisenchantedParticles;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -77,16 +80,25 @@ public class EchoArrow extends AbstractArrow {
                         entities.add(livingEntity);
                     }
                 }
-                this.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F, 0.6F);
+                this.playSound(DisenchantedSounds.SONAR_PULSE, 1.0F, 0.6F);
                 this.level().addParticle(DisenchantedParticles.SONAR_PULSE, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
                 entities.forEach(entity -> entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, PULSE_REVEAL_DURATION, 0, true, false, true)));
             }
             if (this.inGroundTime >= PULSE_INTERVAL * MAX_PULSES + PULSE_REVEAL_DURATION) {
-                ItemStack itemStack = this.getPickupItem();
+                ItemStack itemStack = this.getDefaultPickupItem();
                 ItemEntity itemEntity = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), itemStack);
                 this.level().addFreshEntity(itemEntity);
                 this.discard();
             }
+        }
+        if (!this.isInGround()) {
+            spawnParticles(2);
+        }
+    }
+
+    private void spawnParticles(int amount) {
+        for (int i = 0; i < amount; ++i) {
+            this.level().addParticle(ParticleTypes.SCULK_CHARGE_POP, this.getX(), this.getY(), this.getZ(), Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05, 0.05f, Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05);
         }
     }
 

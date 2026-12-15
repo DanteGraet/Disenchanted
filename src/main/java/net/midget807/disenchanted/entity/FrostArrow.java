@@ -4,6 +4,10 @@ import net.midget807.disenchanted.item.arrow.FrostArrowItem;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -50,6 +54,16 @@ public class FrostArrow extends AbstractArrow {
             freezeWater(pos, hitState);
         }
 
+        if (!this.isInGround()) {
+            spawnParticles(2);
+        }
+    }
+
+
+    private void spawnParticles(int amount) {
+        for (int i = 0; i < amount; ++i) {
+            this.level().addParticle(ParticleTypes.SNOWFLAKE, this.getX(), this.getY(), this.getZ(), Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05, 0.05f, Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05);
+        }
     }
 
     private void freezeWater(BlockPos pos, BlockState state) {

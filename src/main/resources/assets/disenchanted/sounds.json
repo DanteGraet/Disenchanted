@@ -1,0 +1,6 @@
+{
+  "sonar_pulse": {
+    "subtitle": "sound.disenchanted.sonar_pulse",
+    "sounds": ["disenchanted:sonar_pulse"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:slime_ball",
+  "addition2": "minecraft:slime_ball",
+  "base": "minecraft:arrow",
+  "result": {
+    "id": "disenchanted:ricochet_arrow"
+  }
+}

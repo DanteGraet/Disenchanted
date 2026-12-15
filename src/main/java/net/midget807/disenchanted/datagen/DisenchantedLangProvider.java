@@ -2,17 +2,23 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
-import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
 import net.midget807.disenchanted.util.DisenchantedTextUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
 
 import java.util.concurrent.CompletableFuture;
 
-import static net.midget807.disenchanted.registry.DisenchantedItems.*;
+import static net.midget807.disenchanted.registry.DisenchantedItems.ECHO_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.EXPLOSIVE_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.FROST_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.ITEMS;
+import static net.midget807.disenchanted.registry.DisenchantedItems.MAGIC_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.RICOCHET_ARROW;
 
 public class DisenchantedLangProvider extends FabricLanguageProvider {
     public DisenchantedLangProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
@@ -97,6 +103,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("death.attack.pufferfish", "%s was pricked to death by Pufferfish");
 
         translationBuilder.add("jei.disenchanted.fletching", "Fletching");
+
+        addSoundEvent(translationBuilder, DisenchantedSounds.SONAR_PULSE, "Sonar pulses");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -161,5 +169,10 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
                 translationBuilder.add("item.disenchanted." + identifier.getPath() + ".desc", description);
             }
         });
+    }
+
+    public static void addSoundEvent(TranslationBuilder translationBuilder, SoundEvent soundEvent, String translation) {
+        Identifier identifier = BuiltInRegistries.SOUND_EVENT.getKey(soundEvent);
+        translationBuilder.add("sound.disenchanted." + identifier.getPath(), translation);
     }
 }

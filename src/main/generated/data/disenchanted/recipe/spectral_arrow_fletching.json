@@ -1,0 +1,8 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:glowstone_dust",
+  "base": "minecraft:arrow",
+  "result": {
+    "id": "minecraft:spectral_arrow"
+  }
+}

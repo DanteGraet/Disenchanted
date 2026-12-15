@@ -1,0 +1,8 @@
+{
+  "type": "disenchanted:fletching",
+  "addition1": "minecraft:ice",
+  "base": "minecraft:arrow",
+  "result": {
+    "id": "disenchanted:frost_arrow"
+  }
+}

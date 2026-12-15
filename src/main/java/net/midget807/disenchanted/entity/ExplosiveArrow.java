@@ -2,6 +2,8 @@ package net.midget807.disenchanted.entity;
 
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -33,5 +35,20 @@ public class ExplosiveArrow extends AbstractArrow {
     protected void onHit(HitResult hitResult) {
         super.onHit(hitResult);
         this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.0f, Level.ExplosionInteraction.NONE);
+        this.discard();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.isInGround()) {
+            spawnParticles(1);
+        }
+    }
+
+    private void spawnParticles(int amount) {
+        for (int i = 0; i < amount; ++i) {
+            this.level().addParticle(ParticleTypes.SMOKE, this.getX(), this.getY(), this.getZ(), Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05, 0.05f, Mth.randomBetween(random, -0.5f, 0.5f) * 0.083333336f * 0.05);
+        }
     }
 }

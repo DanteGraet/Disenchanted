@@ -18,13 +18,13 @@ import java.util.Optional;
 
 public class FletchingCraftingRecipeBuilder {
     private final Ingredient base;
-    private final Ingredient addition1;
-    private final Ingredient addition2;
+    private final Optional<Ingredient> addition1;
+    private final Optional<Ingredient> addition2;
     private final RecipeCategory category;
     private final ItemStackTemplate result;
     private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
 
-    public FletchingCraftingRecipeBuilder(Ingredient base, Ingredient addition1, Ingredient addition2, RecipeCategory category, ItemStackTemplate result) {
+    public FletchingCraftingRecipeBuilder(Ingredient base, Optional<Ingredient> addition1, Optional<Ingredient> addition2, RecipeCategory category, ItemStackTemplate result) {
         this.base = base;
         this.addition1 = addition1;
         this.addition2 = addition2;
@@ -33,19 +33,19 @@ public class FletchingCraftingRecipeBuilder {
     }
 
     public static FletchingCraftingRecipeBuilder fletching(Ingredient base, Ingredient addition1, Ingredient addition2, RecipeCategory category, Item result) {
-        return new FletchingCraftingRecipeBuilder(base, addition1, addition2, category, new ItemStackTemplate(result));
+        return new FletchingCraftingRecipeBuilder(base, addition1.isEmpty() ? Optional.empty() : Optional.of(addition1), addition2.isEmpty() ? Optional.empty() : Optional.of(addition2), category, new ItemStackTemplate(result));
     }
     public static FletchingCraftingRecipeBuilder fletching(Ingredient base, Ingredient addition1, Ingredient addition2, Item result) {
-        return new FletchingCraftingRecipeBuilder(base, addition1, addition2, RecipeCategory.COMBAT, new ItemStackTemplate(result));
+        return new FletchingCraftingRecipeBuilder(base, addition1.isEmpty() ? Optional.empty() : Optional.of(addition1), addition2.isEmpty() ? Optional.empty() : Optional.of(addition2), RecipeCategory.COMBAT, new ItemStackTemplate(result));
     }
     public static FletchingCraftingRecipeBuilder fletching(Ingredient base, Ingredient addition1, Ingredient addition2, Item result, int count) {
-        return new FletchingCraftingRecipeBuilder(base, addition1, addition2, RecipeCategory.COMBAT, new ItemStackTemplate(result).withCount(count));
+        return new FletchingCraftingRecipeBuilder(base, addition1.isEmpty() ? Optional.empty() : Optional.of(addition1), addition2.isEmpty() ? Optional.empty() : Optional.of(addition2), RecipeCategory.COMBAT, new ItemStackTemplate(result).withCount(count));
     }
     public static FletchingCraftingRecipeBuilder fletching(Ingredient base, Ingredient addition1, Item result) {
-        return new FletchingCraftingRecipeBuilder(base, addition1, Ingredient.of(Items.AIR), RecipeCategory.COMBAT, new ItemStackTemplate(result));
+        return new FletchingCraftingRecipeBuilder(base, addition1.isEmpty() ? Optional.empty() : Optional.of(addition1), Optional.empty(), RecipeCategory.COMBAT, new ItemStackTemplate(result));
     }
     public static FletchingCraftingRecipeBuilder fletching(Ingredient base, Ingredient addition1, Item result, int count) {
-        return new FletchingCraftingRecipeBuilder(base, addition1, Ingredient.of(Items.AIR), RecipeCategory.COMBAT, new ItemStackTemplate(result).withCount(count));
+        return new FletchingCraftingRecipeBuilder(base, addition1.isEmpty() ? Optional.empty() : Optional.of(addition1), Optional.empty(), RecipeCategory.COMBAT, new ItemStackTemplate(result).withCount(count));
     }
     
     public FletchingCraftingRecipeBuilder unlocks(String name, Criterion<?> criterion) {
@@ -61,8 +61,8 @@ public class FletchingCraftingRecipeBuilder {
         FletchingCraftingRecipe recipe = new FletchingCraftingRecipe(
                 new Recipe.CommonInfo(true),
                 this.base,
-                Optional.of(this.addition1),
-                Optional.of(this.addition2),
+                addition1,
+                addition2,
                 this.result
         );
         output.accept(id, recipe, this.advancementBuilder.build(output, id, this.category));
