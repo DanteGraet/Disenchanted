@@ -92,7 +92,7 @@ public class AbyssopalegicShardItem extends Item {
                         nearby.addEffect(
                                 new MobEffectInstance(
                                         MobEffects.GLOWING,
-                                        20*60*15,
+                                        20*60*16,
                                         0,
                                         false,
                                         true,
@@ -102,7 +102,7 @@ public class AbyssopalegicShardItem extends Item {
                         nearby.addEffect(
                                 new MobEffectInstance(
                                         MobEffects.RESISTANCE,
-                                        20*60*15,
+                                        20*60*16,
                                         0,
                                         false,
                                         true,
