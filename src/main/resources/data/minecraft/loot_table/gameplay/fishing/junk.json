@@ -11,7 +11,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:bamboo",
-          "weight": 10
+          "weight": 80
         },
         {
           "type": "minecraft:item",
@@ -74,14 +74,6 @@
         },
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": 10
-          },
-          "name": "minecraft:ink_sac"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:tripwire_hook",
           "weight": 10
         },
@@ -96,7 +88,7 @@
               "min": 6
             }
           },
-          "weight": 5
+          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -109,7 +101,7 @@
               "min": 6
             }
           },
-          "weight": 5
+          "weight": 20
         }
       ],
       "rolls": 1
