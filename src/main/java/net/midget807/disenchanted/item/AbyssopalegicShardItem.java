@@ -39,7 +39,7 @@ public class AbyssopalegicShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.ABYSSOPALEGIC.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Abyssal Depths stay dormant, it's power already manifested.");
+                        Component message = Component.literal("The Abyssal Depths stay dormant, it's power already manifested.").withColor(0x5555FF);
 
                         for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                             p.sendSystemMessage(message);
@@ -67,10 +67,21 @@ public class AbyssopalegicShardItem extends Item {
                         0.25F,
                         0.8F
                 );
+                serverLevel.sendParticles(
+                        ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
+                        pos.getX() + 0.5,
+                        pos.getY() + 1.0,
+                        pos.getZ() + 0.5,
+                        50,
+                        1.0,
+                        0.5,
+                        1.0,
+                        0.03
+                );
 
                 if (player != null) {
 
-                    Component message = Component.literal("The Abyssal Depths stir...");
+                    Component message = Component.literal("The Abyssal Depths stir...").withColor(0x5555FF);
 
                     for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                         p.sendSystemMessage(message);

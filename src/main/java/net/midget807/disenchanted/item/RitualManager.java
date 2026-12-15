@@ -13,18 +13,23 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20*60*15;
+    public static final long RITUAL_TICKS = 20*15;
 
     private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
@@ -38,9 +43,24 @@ public class RitualManager {
     private static final List<Ritual> ACTIVE = new ArrayList<>();
     private static final Map<BlockPos, UUID> TIMER_STANDS = new HashMap<>();
 
-
     public static boolean isClaimed(String id) {
         return CLAIMED.containsKey(id);
+    }
+
+    private record Announcement(String dimension, long tick, String message) {
+    }
+
+    private static final List<Announcement> ANNOUNCEMENTS = new ArrayList<>();
+
+    private static void spawnRing(ServerLevel level, ParticleOptions particle,
+                                  double cx, double cy, double cz, int points, double speed) {
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            double dx = Math.cos(angle);
+            double dz = Math.sin(angle);
+
+            level.sendParticles(particle, cx, cy, cz, 0, dx, 0, dz, speed);
+        }
     }
 
     public static void start(ServerLevel level, BlockPos pos, ShardType type, String playerName) {
@@ -50,11 +70,33 @@ public class RitualManager {
         ACTIVE.add(new Ritual(type.id(), level.dimension().toString(), pos.immutable(),
                 level.getGameTime() + RITUAL_TICKS));
         save(level.getServer());
+
+        ANNOUNCEMENTS.add(new Announcement(
+                level.dimension().toString(),
+                level.getGameTime() + 20 * 5,   // 5 seconds from now
+                safeName + " has started a mythic summoning ritual at "
+                        + pos.getX() + ", " + pos.getY() + ", " + pos.getZ()));
     }
+
+
 
     public static void tick(MinecraftServer server) {
         boolean changed = false;
         Iterator<Ritual> it = ACTIVE.iterator();
+
+        Iterator<Announcement> announcements = ANNOUNCEMENTS.iterator();
+        while (announcements.hasNext()) {
+            Announcement a = announcements.next();
+            ServerLevel announceLevel = findLevel(server, a.dimension());
+
+            if (announceLevel != null && announceLevel.getGameTime() >= a.tick()) {
+                Component msg = Component.literal(a.message()).withColor(0xFFAA00);
+                for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                    p.sendSystemMessage(msg);
+                }
+                announcements.remove();
+            }
+        }
 
         while (it.hasNext()) {
             Ritual ritual = it.next();
@@ -76,10 +118,10 @@ public class RitualManager {
             double z = ritual.pos().getZ() + 0.5;
 
             if (now % 4 == 0) {
-                level.sendParticles(type.particle(), x, y, z, 4, 0.3, 0.6, 0.3, 0.02);
+                level.sendParticles(type.particle(), x, y, z, 10, 2.5, 0.6, 2.5, 0.02);
             }
             if (now % 10 == 0) {
-                level.sendParticles(ParticleTypes.ENCHANT, x, y + 1.0, z, 25, 1.0, 0.8, 1.0, 0.05);
+                level.sendParticles(ParticleTypes.ENCHANT, x, y + 1.0, z, 50, 5.0, 1.5, 5.0, 0.05);
             }
 
             if (now % 20 == 0) {
@@ -138,9 +180,28 @@ public class RitualManager {
     private static void complete(MinecraftServer server, ServerLevel level, Ritual ritual, ShardType type) {
         removeTimerText(level, ritual.pos());
 
+        Vec3 center = Vec3.atCenterOf(ritual.pos());
+
+        double cx = ritual.pos().getX() + 0.5;
+        double cy = ritual.pos().getY() + 1.1;
+        double cz = ritual.pos().getZ() + 0.5;
+
+        spawnRing(level, type.particle(), cx, cy, cz, 120, 0.75);
+
+        AABB area = new AABB(ritual.pos()).inflate(15.0);
+        List<ServerPlayer> targets = level.getEntitiesOfClass(ServerPlayer.class, area, e -> e.position().distanceTo(center) <= 15.0);
+        DamageSource source = level.damageSources().generic();
+
+        for (ServerPlayer target : targets) {
+            double dx = center.x - target.getX();
+            double dz = center.z - target.getZ();
+            target.knockback(1.75, dx, dz, source, 0.0F);
+            target.connection.send(new ClientboundSetEntityMotionPacket(target));
+        }
+
         type.finish(level, ritual.pos());
 
-        Component message = Component.literal(type.completeMessage());
+        Component message = Component.literal(type.completeMessage()).withColor(0xAA0000);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             p.sendSystemMessage(message);
         }

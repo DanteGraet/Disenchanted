@@ -11,7 +11,7 @@ public enum ShardType {
     ABYSSOPALEGIC("abyssopalegic", "Abyssopalegic Shard", ParticleTypes.SOUL,
             "The Abyss Stares Back. The Scylla Fang has Emerged.", AbyssopalegicShardItem::finishRitual),
     INFERNAL("infernal", "Infernal Shard", ParticleTypes.FLAME,
-            "The Draconic Inferno Blazes. The Draconian Edge has Manifested,", InfernalShardItem::finishRitual);
+            "The Draconic Inferno Blazes. The Draconian Edge has Manifested.", InfernalShardItem::finishRitual);
 
     @FunctionalInterface
     public interface Finisher {

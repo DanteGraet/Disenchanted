@@ -39,7 +39,7 @@ public class FracturedShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Heavens remain silent, it's power already manifested.");
+                        Component message = Component.literal("The Heavens remain silent, it's power already manifested.").withColor(0x55FFFF);
 
                         for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                             p.sendSystemMessage(message);
@@ -69,11 +69,22 @@ public class FracturedShardItem extends Item {
                             0.25F,
                             0.8F
                     );
+                    serverLevel.sendParticles(
+                            ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
+                            pos.getX() + 0.5,
+                            pos.getY() + 1.0,
+                            pos.getZ() + 0.5,
+                            50,
+                            1.0,
+                            0.5,
+                            1.0,
+                            0.03
+                    );
                 }
 
                 if (player != null) {
 
-                    Component message = Component.literal("The Heavens grow restless...");
+                    Component message = Component.literal("The Heavens grow restless...").withColor(0x55FFFF);
 
                     for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                         p.sendSystemMessage(message);

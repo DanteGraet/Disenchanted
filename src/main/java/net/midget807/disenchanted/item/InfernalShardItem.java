@@ -2,6 +2,7 @@ package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +40,7 @@ public class InfernalShardItem extends Item {
                 if (RitualManager.isClaimed(ShardType.INFERNAL.id())) {
                     if (player != null) {
 
-                        Component message = Component.literal("The Draconic Flame continues, unwavering, it's power already manifested.");
+                        Component message = Component.literal("The Draconic Flame continues, unwavering, it's power already manifested.").withColor(0xAA0000);
 
                         for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                             p.sendSystemMessage(message);
@@ -67,10 +68,21 @@ public class InfernalShardItem extends Item {
                         0.25F,
                         0.8F
                 );
+                serverLevel.sendParticles(
+                        ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
+                        pos.getX() + 0.5,
+                        pos.getY() + 1.0,
+                        pos.getZ() + 0.5,
+                        50,
+                        1.0,
+                        0.5,
+                        1.0,
+                        0.03
+                );
 
                 if (player != null) {
 
-                    Component message = Component.literal("The Draconic Flame rekindles...");
+                    Component message = Component.literal("The Draconic Flame rekindles...").withColor(0xAA0000);
 
                     for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                         p.sendSystemMessage(message);
