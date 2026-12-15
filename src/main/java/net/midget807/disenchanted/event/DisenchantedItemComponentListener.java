@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.ItemLore;
 
 import java.util.List;
 
@@ -31,7 +32,7 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.ABYSSAL_FANG, builder -> modifyAbyssopalegicShard(builder));
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
-            context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
+            //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
 
         });
@@ -417,6 +418,11 @@ public class DisenchantedItemComponentListener {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Scylla Fang").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
@@ -436,6 +442,11 @@ public class DisenchantedItemComponentListener {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Draconian Edge").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
@@ -455,6 +466,11 @@ public class DisenchantedItemComponentListener {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Sky Fracture").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
@@ -466,16 +482,6 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
                 Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
-        )));
-
-    }
-
-    private static void modifyAerialiteShard(DataComponentMap.Builder builder) {
-
-        builder.set(DataComponents.RARITY, Rarity.RARE);
-        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.aerialite_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
     }
