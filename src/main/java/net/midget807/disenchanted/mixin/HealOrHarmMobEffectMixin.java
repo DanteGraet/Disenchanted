@@ -22,7 +22,7 @@ public abstract class HealOrHarmMobEffectMixin extends InstantaneousMobEffect {
             index = 2)
     public float hurtServerTick(float damage) {
 
-        return damage/3;
+        return damage/2;
 
     }
 
@@ -33,7 +33,7 @@ public abstract class HealOrHarmMobEffectMixin extends InstantaneousMobEffect {
             index = 2)
     public float hurtServerInstantaneous(float damage) {
 
-        return damage/3;
+        return damage/2;
 
     }
 
