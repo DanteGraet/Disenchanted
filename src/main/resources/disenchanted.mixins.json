@@ -20,5 +20,9 @@
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  },
+  "client": [
+    "client.AbstractClientPlayerMixin",
+    "client.AvatarRendererMixin"
+  ]
 }
