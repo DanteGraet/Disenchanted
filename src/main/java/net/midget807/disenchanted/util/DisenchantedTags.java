@@ -60,6 +60,22 @@ public class DisenchantedTags {
         public static final TagKey<Item> ARROWS = createTag("arrows");
         public static final TagKey<Item> PRICKLY = createTag("prickly");
 
+        public static final TagKey<Item> INNATE_SILK_TOUCH = createTag("innate_silktouch");
+        public static final TagKey<Item> INNATE_FORTUNE = createTag("innate_fortune");
+
+        public static final TagKey<Item> INNATE_BLAST_PROTECTION = createTag("innate_blast_protection");
+        public static final TagKey<Item> INNATE_PROJECTILE_PROTECTION = createTag("innate_projectile_protection");
+        public static final TagKey<Item> INNATE_FIRE_PROTECTION = createTag("innate_fire_protection");
+
+        public static final TagKey<Item> INNATE_BANE_OF_ARTHROPODS = createTag("innate_bane_of_arthropods");
+        public static final TagKey<Item> INNATE_KNOCKBACK = createTag("innate_knockback");
+        public static final TagKey<Item> INNATE_SWEEPING_EDGE = createTag("innate_sweeping_edge");
+        public static final TagKey<Item> INNATE_SMITE = createTag("innate_smite");
+        
+        public static final TagKey<Item> INNATE_LOYALTY = createTag("innate_loyalty");
+
+        public static final TagKey<Item> HAS_INNATE_ENCHANTMENTS = createTag("has_innate_enchantments");
+
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
 
         private static TagKey<Item> createTag(String name) {
