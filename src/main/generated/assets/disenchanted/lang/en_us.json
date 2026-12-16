@@ -39,6 +39,7 @@
   "advancements.disenchanted.progression.underworld_tablet.title": "Knowledge of the Ancients",
   "advancements.disenchanted.progression.volcanic_glass.description": "Obtain obsidian (an iron pickaxe now works too!)",
   "advancements.disenchanted.progression.volcanic_glass.title": "Volcanic Glass",
+  "block.disenchanted.glistering_melon": "Glistering Melon",
   "container.disenchanted.fletching": "Fletching",
   "container.disenchanted.fletching.missing_base_tooltip": "Add A Base",
   "death.attack.pufferfish": "%s was pricked to death by Pufferfish",

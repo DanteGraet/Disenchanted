@@ -9,17 +9,7 @@ import net.midget807.disenchanted.event.LootTableListener;
 import net.midget807.disenchanted.event.UseBlockListener;
 import net.midget807.disenchanted.item.MaceCooldownEvents;
 import net.midget807.disenchanted.item.RitualManager;
-import net.midget807.disenchanted.registry.DisenchantedDamageTypes;
-import net.midget807.disenchanted.registry.DisenchantedDataComponents;
-import net.midget807.disenchanted.registry.DisenchantedEntities;
-import net.midget807.disenchanted.registry.DisenchantedItemGroups;
-import net.midget807.disenchanted.registry.DisenchantedItems;
-import net.midget807.disenchanted.registry.DisenchantedMenus;
-import net.midget807.disenchanted.registry.DisenchantedParticles;
-import net.midget807.disenchanted.registry.DisenchantedRecipes;
-import net.midget807.disenchanted.registry.DisenchantedRecipeBookCategories;
-import net.midget807.disenchanted.registry.DisenchantedSounds;
-import net.midget807.disenchanted.registry.DisenchantedStats;
+import net.midget807.disenchanted.registry.*;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +31,7 @@ public class DisenchantedMain implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 
 		DisenchantedItems.registerModItems();
+		DisenchantedBlocks.registerModBlocks();
 		DisenchantedItemGroups.registerModItemGroups();
 		DisenchantedDataComponents.registerModDataComponents();
 		DisenchantedStats.registerModStats();

@@ -1,4 +1,5 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Model Definitions
+f5de45d33d9e2492398b4833f0b810b36b4f0073 assets/disenchanted/blockstates/glistering_melon.json
 d2689297a514de9c0fbd315505dd629ee61ef31f assets/disenchanted/items/abyssal_fang.json
 2d5310d271bed49c7e6d80deec23a979bf5a51fe assets/disenchanted/items/bastion_tablet_fragment.json
 60ed6a3e2c3ab36b13abe49c61fd6f23037ba1c9 assets/disenchanted/items/chain_mail.json
@@ -12,6 +13,7 @@ f20199c0d3d8a860fc8b87016c561e2c76090dd6 assets/disenchanted/items/echo_arrow.js
 a434f56d1094e6b5368f40db214adae3a64720b0 assets/disenchanted/items/fractured_shard.json
 443c365c68571409c939163f5fcbb6f7edf544c1 assets/disenchanted/items/frost_arrow.json
 762e80f15fad68d7c2aa87e9baecd54305ec6b15 assets/disenchanted/items/gilded_plating.json
+69965c2a757f207bee417e3a0d4cd802169ac537 assets/disenchanted/items/glistering_melon.json
 57c20b8761f544869d394b777e563ea46c391e33 assets/disenchanted/items/harvest_tablet_fragment.json
 4c9ff854cd232991f1f86e9d9edf9eee2f69b1f1 assets/disenchanted/items/heavy_crossbow.json
 dfeb930a861b24ee2ddd96b832aa0244acd6e7e8 assets/disenchanted/items/heavy_crystal.json
@@ -25,6 +27,7 @@ efd35244203e6629d454a2917506d49d68b9c3af assets/disenchanted/items/scylla.json
 69c233e23b3207cb22d2780a9a26b3d8b52b077b assets/disenchanted/items/sky_fracture.json
 29f5d47a07178c5522a3f2c194037fb0db9ed900 assets/disenchanted/items/underworld_tablet.json
 8ac6123395fc88164d8461c30d1dd5a107c4d838 assets/disenchanted/items/vault_tablet_fragment.json
+c8656de1ed53bc6691816cdcce685d81e8b4f852 assets/disenchanted/models/block/glistering_melon.json
 0d6fbe123ceaa9e3c7787d646090e9a7e19a947a assets/disenchanted/models/item/abyssal_fang.json
 2b62b1a263758b0ec97aa7a68b2a1a7d7cf272e0 assets/disenchanted/models/item/bastion_tablet_fragment.json
 d96f17411183f6a48b514fbb4b78786c5314e39f assets/disenchanted/models/item/chain_mail.json

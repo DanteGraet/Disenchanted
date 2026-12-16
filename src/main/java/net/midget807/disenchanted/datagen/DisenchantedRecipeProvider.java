@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.builder.FletchingCraftingRecipeBuilder;
+import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.advancements.Advancement;
@@ -301,6 +302,12 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.WATER_BUCKET)
                         .unlockedBy("has_pufferfish", this.has(Items.PUFFERFISH))
                         .unlockedBy("has_bucket", this.has(Items.WATER_BUCKET))
+                        .save(this.output);
+
+
+                this.shapeless(RecipeCategory.FOOD, DisenchantedBlocks.GLISTERING_MELON, 1)
+                        .requires(Items.GLISTERING_MELON_SLICE, 9)
+                        .unlockedBy("has_GLISTERING_MELON_SLICE", this.has(Items.GLISTERING_MELON_SLICE))
                         .save(this.output);
             }
 

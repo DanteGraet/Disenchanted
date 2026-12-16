@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "disenchanted:block/glistering_melon_top",
+    "side": "disenchanted:block/glistering_melon_side"
+  }
+}
