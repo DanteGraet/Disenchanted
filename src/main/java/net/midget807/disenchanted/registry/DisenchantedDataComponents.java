@@ -5,6 +5,7 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.BypassedAttributeTooltip;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.component.SubnameTooltip;
+import net.midget807.disenchanted.component.TripleShotContents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,9 +25,9 @@ public class DisenchantedDataComponents {
     );
     public static final DataComponentType<Integer> ARROW_INT_DATA = register("arrow_int_data", b -> b.networkSynchronized(ByteBufCodecs.INT));
     public static final DataComponentType<Boolean> ARROW_BOOL_DATA = register("arrow_bool_data", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
-    /*public static final DataComponentType<TripleShotContents> TRIPLE_SHOT_CONTENTS = register(
+    public static final DataComponentType<TripleShotContents> TRIPLE_SHOT_CONTENTS = register(
             "triple_shot_contents", b -> b.persistent(TripleShotContents.CODEC).networkSynchronized(TripleShotContents.STREAM_CODEC).cacheEncoding()
-    );*/
+    );
 
     private static <T> DataComponentType<T> register(final String name, final UnaryOperator<DataComponentType.Builder<T>> builder) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, DisenchantedMain.id(name), builder.apply(DataComponentType.builder()).build());
