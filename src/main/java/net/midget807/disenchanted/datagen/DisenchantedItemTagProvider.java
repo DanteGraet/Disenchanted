@@ -3,7 +3,6 @@ package net.midget807.disenchanted.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
-import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -13,6 +12,8 @@ import java.util.concurrent.CompletableFuture;
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
 import static net.midget807.disenchanted.registry.DisenchantedItems.getResourceKey;
 import static net.midget807.disenchanted.util.DisenchantedTags.Items.*;
+import static net.midget807.disenchanted.util.DisenchantedTags.Items.GOLDEN_WEAPONS;
+import static net.minecraft.references.ItemIds.*;
 
 public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
@@ -330,8 +331,35 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         ;
 
 
-        tag(ItemTags.PIGLIN_LOVED)
-                .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON.asItem()))
-        ;
+        tag(ItemTags.PIGLIN_LOVED).add(
+                DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON.asItem())
+        );
+
+        tag(GLINTLESS)
+                .addTag(WOODEN_TOOLS)
+                .addTag(STONE_TOOLS)
+                .addTag(IRON_TOOLS)
+                .addTag(GOLDEN_TOOLS)
+                .addTag(WOODEN_WEAPONS)
+                .addTag(STONE_WEAPONS)
+                .addTag(IRON_WEAPONS)
+                .addTag(GOLDEN_WEAPONS)
+                .addTag(LEATHER_ARMOR)
+                .addTag(CHAINMAIL_ARMOR)
+                .addTag(IRON_ARMOR)
+                .addTag(GOLDEN_ARMOR)
+                .add(
+                        SHEARS,
+                        FLINT_AND_STEEL,
+                        SHIELD,
+                        FISHING_ROD,
+                        ELYTRA,
+                        CARROT_ON_A_STICK,
+                        WARPED_FUNGUS_ON_A_STICK,
+                        BOW,
+                        getResourceKey(LONGBOW),
+                        CROSSBOW,
+                        getResourceKey(HEAVY_CROSSBOW)
+                );
     }
 }

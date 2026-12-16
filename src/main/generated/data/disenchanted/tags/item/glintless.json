@@ -1,0 +1,27 @@
+{
+  "values": [
+    "#disenchanted:wooden_tools",
+    "#disenchanted:stone_tools",
+    "#disenchanted:iron_tools",
+    "#disenchanted:golden_tools",
+    "#disenchanted:wooden_weapons",
+    "#disenchanted:stone_weapons",
+    "#disenchanted:iron_weapons",
+    "#disenchanted:golden_weapons",
+    "#disenchanted:leather_armor",
+    "#disenchanted:chainmail_armor",
+    "#disenchanted:iron_armor",
+    "#disenchanted:golden_armor",
+    "minecraft:shears",
+    "minecraft:flint_and_steel",
+    "minecraft:shield",
+    "minecraft:fishing_rod",
+    "minecraft:elytra",
+    "minecraft:carrot_on_a_stick",
+    "minecraft:warped_fungus_on_a_stick",
+    "minecraft:bow",
+    "disenchanted:longbow",
+    "minecraft:crossbow",
+    "disenchanted:heavy_crossbow"
+  ]
+}

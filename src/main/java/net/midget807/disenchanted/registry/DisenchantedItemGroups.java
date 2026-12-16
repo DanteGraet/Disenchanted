@@ -34,6 +34,9 @@ public class DisenchantedItemGroups {
                     INFERNAL_SHARD,
                     FRACTURED_SHARD
             );
+            output.insertAfter(STRING,
+                    HIGH_TENSILE_STRING
+            );
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {

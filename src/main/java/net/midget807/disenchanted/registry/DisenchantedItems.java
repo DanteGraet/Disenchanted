@@ -18,6 +18,7 @@ import net.midget807.disenchanted.item.arrow.FrostArrowItem;
 import net.midget807.disenchanted.item.arrow.MagicArrowItem;
 import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.midget807.disenchanted.item.arrow.WarpArrowItem;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +28,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -85,8 +89,17 @@ public class DisenchantedItems {
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
 
+    public static final Item HIGH_TENSILE_STRING = register("high_tensile_string", Item::new);
     public static final Item LONGBOW = register("longbow", LongbowItem::new);
-    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", HeavyCrossbowItem::new);
+    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", properties -> new HeavyCrossbowItem(properties.modifyComponent(
+            DataComponents.ENCHANTMENTS,
+            (itemEnchantments, provider, itemResourceKey) -> {
+                Holder<Enchantment> holder = provider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.QUICK_CHARGE);
+                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                mutable.set(holder, 3);
+                return mutable.toImmutable();
+            }
+    )));
 
     public static final Item FROST_ARROW = register("frost_arrow", FrostArrowItem::new);
     public static final Item EXPLOSIVE_ARROW = register("explosive_arrow", ExplosiveArrowItem::new);
