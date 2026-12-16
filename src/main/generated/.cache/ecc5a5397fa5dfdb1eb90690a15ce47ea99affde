@@ -1,1 +1,5 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Tags for minecraft:block
+71621e44aa27ef4231cf0b220a875fde87ad5f9c data/minecraft/tags/block/enderman_holdable.json
+71621e44aa27ef4231cf0b220a875fde87ad5f9c data/minecraft/tags/block/mineable/axe.json
+71621e44aa27ef4231cf0b220a875fde87ad5f9c data/minecraft/tags/block/mineable/pickaxe.json
+71621e44aa27ef4231cf0b220a875fde87ad5f9c data/minecraft/tags/block/needs_stone_tool.json

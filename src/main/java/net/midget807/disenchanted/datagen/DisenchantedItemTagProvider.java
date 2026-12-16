@@ -2,6 +2,7 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.Items;
 import java.util.concurrent.CompletableFuture;
 
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
+import static net.midget807.disenchanted.registry.DisenchantedItems.getResourceKey;
 import static net.midget807.disenchanted.util.DisenchantedTags.Items.*;
 
 public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
@@ -327,5 +329,9 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(INNATE_LOYALTY)
         ;
 
+
+        tag(ItemTags.PIGLIN_LOVED)
+                .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON.asItem()))
+        ;
     }
 }

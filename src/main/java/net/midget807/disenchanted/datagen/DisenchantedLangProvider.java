@@ -17,6 +17,7 @@ import static net.midget807.disenchanted.registry.DisenchantedItems.ECHO_ARROW;
 import static net.midget807.disenchanted.registry.DisenchantedItems.EXPLOSIVE_ARROW;
 import static net.midget807.disenchanted.registry.DisenchantedItems.FROST_ARROW;
 import static net.midget807.disenchanted.registry.DisenchantedItems.ITEMS;
+import static net.midget807.disenchanted.registry.DisenchantedBlocks.BLOCKS;
 import static net.midget807.disenchanted.registry.DisenchantedItems.MAGIC_ARROW;
 import static net.midget807.disenchanted.registry.DisenchantedItems.RICOCHET_ARROW;
 
@@ -28,6 +29,11 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder translationBuilder) {
         ITEMS.forEach((identifier, item) -> {
+            String output = DisenchantedTextUtil.convertPathNameToName(identifier.getPath());
+            translationBuilder.add(item, output);
+        });
+
+        BLOCKS.forEach((identifier, item) -> {
             String output = DisenchantedTextUtil.convertPathNameToName(identifier.getPath());
             translationBuilder.add(item, output);
         });
