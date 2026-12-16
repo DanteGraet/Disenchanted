@@ -50,5 +50,10 @@ public class DisenchantedItemGroups {
             output.accept(MAGIC_ARROW);
             output.accept(ECHO_ARROW);
         });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
+            output.insertAfter(MELON, DisenchantedBlocks.GLISTERING_MELON);
+        });
+
     }
 }

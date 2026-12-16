@@ -28,7 +28,7 @@ public class DisenchantedBlocks {
     public static final Block GLISTERING_MELON = register("glistering_melon", properties -> new Block(
             properties.strength(2f).requiresCorrectToolForDrops().sound(SoundType.GILDED_BLACKSTONE).pushReaction(PushReaction.POPPED).lightLevel(state -> 2).mapColor(MapColor.COLOR_YELLOW)));
 
-    private  static Block register(String name, Function<BlockBehaviour.Properties, Block> function) {
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> function) {
         Identifier id = DisenchantedMain.id(name);
         Block registered = Registry.register(BuiltInRegistries.BLOCK, id,
                 function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id))));
@@ -53,6 +53,6 @@ public class DisenchantedBlocks {
     }
 
     public static void registerModBlocks() {
-        DisenchantedMain.LOGGER.info("Registering Disenchanted Block");
+        DisenchantedMain.LOGGER.info("Registering Glistering Melon :D");
     }
 }
