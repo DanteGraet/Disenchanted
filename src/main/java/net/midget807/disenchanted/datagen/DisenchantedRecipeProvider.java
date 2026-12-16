@@ -123,6 +123,20 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_logs", this.has(ItemTags.LOGS))
                         .save(this.output);
 
+                this.shaped(RecipeCategory.COMBAT, TERMINATOR, 1)
+                        .pattern(" RL")
+                        .pattern("RXH")
+                        .pattern("LH ")
+                        .define('R', AMETHYST_SHARD)
+                        .define('X', NETHER_STAR)
+                        .define('L', OBSIDIAN)
+                        .define('H', HIGH_TENSILE_STRING)
+                        .unlockedBy("has_rabbit_hide", this.has(RABBIT_HIDE))
+                        .unlockedBy("has_bow", this.has(BOW))
+                        .unlockedBy("has_logs", this.has(ItemTags.LOGS))
+                        .unlockedBy("has_high_tensile_string", this.has(HIGH_TENSILE_STRING))
+                        .save(this.output);
+
                 this.shaped(RecipeCategory.MISC, COBWEB, 1)
                         .group("equipment")
                         .pattern("X X")

@@ -34,6 +34,7 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
+            context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
 
         });
     }
@@ -486,19 +487,14 @@ public class DisenchantedItemComponentListener {
 
     }
 
-    private static void modifyCrystallisedAffinity(DataComponentMap.Builder builder) {
+    private static void modifyTerminator(DataComponentMap.Builder builder) {
 
-        builder.set(DataComponents.RARITY, Rarity.RARE);
-        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                /*Component.literal("Y").withColor(0x54DAF4),
-                Component.literal("i").withColor(0x54C5EA),
-                Component.literal("p").withColor(0x54B1DF),
-                Component.literal("p").withColor(0x549CD5),
-                Component.literal("i").withColor(0x5487CB),
-                Component.literal("e").withColor(0x5473C0),
-                Component.literal("e \\n").withColor(0x545EB6),*/
-                Component.translatable("item.disenchanted.lore.crystallised_affinity").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.literal("Only those bold enough to craft this bow may learn of its ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true)),
+                Component.literal("true power").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(true)),
+                Component.literal("...").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
     }

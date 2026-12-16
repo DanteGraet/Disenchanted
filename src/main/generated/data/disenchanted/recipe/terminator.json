@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "disenchanted:high_tensile_string",
+    "L": "minecraft:obsidian",
+    "R": "minecraft:amethyst_shard",
+    "X": "minecraft:nether_star"
+  },
+  "pattern": [
+    " RL",
+    "RXH",
+    "LH "
+  ],
+  "result": {
+    "id": "disenchanted:terminator"
+  }
+}
