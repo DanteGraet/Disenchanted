@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "disenchanted:chain_mail",
+    "S": "minecraft:string",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    " CS",
+    "CWC",
+    "SC "
+  ],
+  "result": {
+    "id": "disenchanted:high_tensile_string"
+  }
+}

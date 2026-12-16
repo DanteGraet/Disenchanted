@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "disenchanted:high_tensile_string",
+    "L": "#minecraft:logs",
+    "R": "minecraft:rabbit_hide",
+    "X": "minecraft:bow"
+  },
+  "pattern": [
+    " RL",
+    "RXH",
+    "LH "
+  ],
+  "result": {
+    "id": "disenchanted:longbow"
+  }
+}
