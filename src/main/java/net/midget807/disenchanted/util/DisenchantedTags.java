@@ -80,6 +80,7 @@ public class DisenchantedTags {
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
 
         public static final TagKey<Item> GLINTLESS = createTag("glintless");
+        public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

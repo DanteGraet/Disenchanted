@@ -47,6 +47,7 @@ public class DisenchantedItemGroups {
             );
             output.insertAfter(BOW, LONGBOW);
             output.insertAfter(CROSSBOW, HEAVY_CROSSBOW);
+            output.insertAfter(LONGBOW, TERMINATOR);
             output.accept(FROST_ARROW);
             output.accept(EXPLOSIVE_ARROW);
             output.accept(RICOCHET_ARROW);

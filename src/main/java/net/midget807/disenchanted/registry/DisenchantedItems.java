@@ -12,6 +12,7 @@ import net.midget807.disenchanted.item.InfernalShardItem;
 import net.midget807.disenchanted.item.LongbowItem;
 import net.midget807.disenchanted.item.ScyllaItem;
 import net.midget807.disenchanted.item.SkyFractureItem;
+import net.midget807.disenchanted.item.TerminatorItem;
 import net.midget807.disenchanted.item.arrow.EchoArrowItem;
 import net.midget807.disenchanted.item.arrow.ExplosiveArrowItem;
 import net.midget807.disenchanted.item.arrow.FrostArrowItem;
@@ -91,15 +92,8 @@ public class DisenchantedItems {
 
     public static final Item HIGH_TENSILE_STRING = register("high_tensile_string", Item::new);
     public static final Item LONGBOW = register("longbow", LongbowItem::new);
-    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", properties -> new HeavyCrossbowItem(properties.modifyComponent(
-            DataComponents.ENCHANTMENTS,
-            (itemEnchantments, provider, itemResourceKey) -> {
-                Holder<Enchantment> holder = provider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.QUICK_CHARGE);
-                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
-                mutable.set(holder, 3);
-                return mutable.toImmutable();
-            }
-    )));
+    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", HeavyCrossbowItem::new);
+    public static final Item TERMINATOR = register("terminator", TerminatorItem::new);
 
     public static final Item FROST_ARROW = register("frost_arrow", FrostArrowItem::new);
     public static final Item EXPLOSIVE_ARROW = register("explosive_arrow", ExplosiveArrowItem::new);

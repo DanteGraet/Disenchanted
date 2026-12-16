@@ -367,5 +367,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                         CROSSBOW,
                         getResourceKey(HEAVY_CROSSBOW)
                 );
+
+        tag(NO_ENDERCHEST).addTag(MYTHICS);
     }
 }
