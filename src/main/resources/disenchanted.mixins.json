@@ -8,6 +8,7 @@
     "GrindstoneBlockMixin",
     "HealOrHarmMobEffectMixin",
     "ItemMixin",
+    "ItemStackMixin",
     "MaceDamageCapMixin",
     "MobEffectsMixin",
     "PufferfishMixin",
