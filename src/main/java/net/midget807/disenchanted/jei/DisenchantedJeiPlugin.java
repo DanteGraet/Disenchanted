@@ -48,6 +48,10 @@ public class DisenchantedJeiPlugin implements IModPlugin {
         List<ItemStack> hiddenStacks = new ArrayList<>();
         JeiLists.getHiddenItems().forEach(item -> hiddenStacks.add(new ItemStack(item)));
         ingredientManager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hiddenStacks);
+
+        List<ItemStack> shownStacks = new ArrayList<>();
+        JeiLists.getShownItems().forEach(item -> shownStacks.add(new ItemStack(item)));
+        ingredientManager.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, shownStacks);
     }
 
     @Override
