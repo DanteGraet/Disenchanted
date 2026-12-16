@@ -69,6 +69,7 @@ public class DisenchantedTags {
 
         public static final TagKey<Item> INNATE_BANE_OF_ARTHROPODS = createTag("innate_bane_of_arthropods");
         public static final TagKey<Item> INNATE_KNOCKBACK = createTag("innate_knockback");
+        public static final TagKey<Item> INNATE_KNOCKBACK_II = createTag("innate_knockback_ii");
         public static final TagKey<Item> INNATE_SWEEPING_EDGE = createTag("innate_sweeping_edge");
         public static final TagKey<Item> INNATE_SMITE = createTag("innate_smite");
         

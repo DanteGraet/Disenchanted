@@ -305,12 +305,18 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .add(getResourceKey(Items.STONE_AXE))
         ;
 
+        tag(INNATE_KNOCKBACK_II)
+                .add(getResourceKey(Items.STONE_SHOVEL))
+                .add(getResourceKey(Items.STONE_HOE))
+        ;
+
         tag(INNATE_SWEEPING_EDGE)
                 .add(getResourceKey(Items.COPPER_SWORD))
         ;
 
         tag(INNATE_SMITE)
                 .addTag(DIAMOND_WEAPONS)
+                .add(getResourceKey(Items.DIAMOND_AXE))
         ;
 
         tag(INNATE_LOYALTY)

@@ -44,13 +44,7 @@ import static net.minecraft.core.component.DataComponents.*;
 public class DefaultItemComponentListener {
     public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
-            context.modify(Items.DIAMOND_SWORD, (builder, lookupProvider, item) -> {
-                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
-                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
-                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SMITE);
-                mutable.set(holder, 5);
-                builder.set(ENCHANTMENTS, mutable.toImmutable());
-            });
+
             context.modify(Items.ENCHANTING_TABLE, builder -> modifyEnchantingTable(builder));
             context.modify(Items.GRINDSTONE, builder -> modifyGrindstone(builder));
             
@@ -201,76 +195,146 @@ public class DefaultItemComponentListener {
                                 .withHidden(ENCHANTMENTS, false)));
 
                         if (stack.is(DisenchantedTags.Items.INNATE_SILK_TOUCH)) {
-                                context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                        Component.literal("Innate Silk Touch").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                                ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.SILK_TOUCH);
+                                mutable.set(holder, 1);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_FORTUNE)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Fortune").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.FORTUNE);
+                                mutable.set(holder, 2);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_BLAST_PROTECTION)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Blast Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
-                                    Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.BLAST_PROTECTION);
+                                mutable.set(holder, 2);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_PROJECTILE_PROTECTION)) {
 
-                            if (stack.is(DisenchantedTags.Items.CHAINMAIL_ARMOR)) {
-                                context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                        Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
-                                        Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
-                                ))));
-                            }
-                            else if (stack.is(DisenchantedTags.Items.DIAMOND_ARMOR)) {
-                                context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                        Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
-                                        Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
-                                ))));
-                            }
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.PROJECTILE_PROTECTION);
+                                mutable.set(holder, 2);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
 
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_FIRE_PROTECTION)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Fire Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
-                                    Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.FIRE_PROTECTION);
+                                mutable.set(holder, 2);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_BANE_OF_ARTHROPODS)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Bane of Arthropods").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.BANE_OF_ARTHROPODS);
+                                mutable.set(holder, 3);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_KNOCKBACK)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Knockback").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.KNOCKBACK);
+                                mutable.set(holder, 1);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_KNOCKBACK_II)) {
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.KNOCKBACK);
+                                mutable.set(holder, 2); //YOUR'E OUTVOTED ON THIS ONE YIBIN!!!!!!
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_SWEEPING_EDGE)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Sweeping Edge").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.SWEEPING_EDGE);
+                                mutable.set(holder, 3);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_SMITE)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Smite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.SMITE);
+                                mutable.set(holder, 3);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_LOYALTY)) {
-                            context.modify(item, builder -> builder.set(LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Loyalty").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
-                            ))));
+
+                            context.modify(item, (builder, lookupProvider, item1) -> {
+                                ItemEnchantments itemEnchantments = builder.getOrDefault(ENCHANTMENTS, ItemEnchantments.EMPTY);
+                                ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(itemEnchantments);
+                                Holder<Enchantment> holder = lookupProvider.lookupOrThrow(Registries.ENCHANTMENT)
+                                        .getOrThrow(Enchantments.LOYALTY);
+                                mutable.set(holder, 3);
+                                builder.set(ENCHANTMENTS, mutable.toImmutable());
+                            });
+
                         }
 
 
