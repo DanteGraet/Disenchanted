@@ -89,7 +89,7 @@ public abstract class ItemMixin {
                         .getOrThrow(Enchantments.FIRE_PROTECTION);
 
                 if (itemStack.getEnchantments() == ItemEnchantments.EMPTY) {
-                    itemStack.enchant(enchant, 2);
+                    itemStack.enchant(enchant, 1);
                 }
 
             }

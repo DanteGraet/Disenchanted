@@ -196,13 +196,32 @@ public class DefaultItemComponentListener {
 
                         if (stack.is(DisenchantedTags.Items.INNATE_BLAST_PROTECTION)) {
                             context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Blast Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                                    Component.literal("Innate Blast Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
+                                    Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
                             ))));
                         }
 
                         if (stack.is(DisenchantedTags.Items.INNATE_PROJECTILE_PROTECTION)) {
+
+                            if (stack.is(DisenchantedTags.Items.CHAINMAIL_ARMOR)) {
+                                context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                        Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
+                                        Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
+                                ))));
+                            }
+                            else if (stack.is(DisenchantedTags.Items.DIAMOND_ARMOR)) {
+                                context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                        Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
+                                        Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
+                                ))));
+                            }
+
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_FIRE_PROTECTION)) {
                             context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
-                                    Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                                    Component.literal("Innate Fire Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE)),
+                                    Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(Boolean.FALSE))
                             ))));
                         }
 
@@ -375,7 +394,7 @@ public class DefaultItemComponentListener {
     private static void modifyLeatherBoots(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Wanderer's Boots"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.leather_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Leather Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -412,7 +431,7 @@ public class DefaultItemComponentListener {
     private static void modifyLeatherLeggings(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Wanderer's Pants"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.leather_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Leather Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -449,7 +468,7 @@ public class DefaultItemComponentListener {
     private static void modifyLeatherChestplate(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Wanderer's Tunic"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.leather_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Leather Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -486,7 +505,7 @@ public class DefaultItemComponentListener {
     private static void modifyLeatherHelmet(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Wanderer's Cap"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.leather_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Leather Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -523,7 +542,7 @@ public class DefaultItemComponentListener {
     private static void modifyCopperBoots(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Diver's Boots"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.copper_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Copper Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -560,7 +579,7 @@ public class DefaultItemComponentListener {
     private static void modifyCopperLeggings(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Diver's Leggings"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.copper_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Copper Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -597,7 +616,7 @@ public class DefaultItemComponentListener {
     private static void modifyCopperChestplate(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Diver's Chestplate"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.copper_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Copper Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -633,7 +652,7 @@ public class DefaultItemComponentListener {
     private static void modifyCopperHelmet(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Diver's Helmet"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.copper_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Copper Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -671,7 +690,7 @@ public class DefaultItemComponentListener {
     private static void modifyGoldenBoots(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Hermes' Boots"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.golden_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Golden Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -715,7 +734,7 @@ public class DefaultItemComponentListener {
     private static void modifyGoldenLeggings(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Hermes' Leggings"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.golden_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Golden Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -760,7 +779,7 @@ public class DefaultItemComponentListener {
     private static void modifyGoldenChestplate(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Hermes' Chestplate"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.golden_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Golden Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -796,7 +815,7 @@ public class DefaultItemComponentListener {
     private static void modifyGoldenHelmet(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Hermes' Helmet"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.golden_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Golden Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
