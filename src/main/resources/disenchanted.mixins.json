@@ -12,6 +12,7 @@
     "PufferfishMixin",
     "RecipeManagerAccessor",
     "SpawnEggItemMixin",
+    "MaceDamageCapMixin",
     "accessor.AbstractArrowAccessor",
     "accessor.ProjectileAccessor"
   ],

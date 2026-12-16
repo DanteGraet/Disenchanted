@@ -216,7 +216,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("When falling below 3 Hearts, gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
-                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 5s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
+                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 90s \\n \\n").withColor(0xFFFFFF)
 
                 //Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
@@ -316,7 +316,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Abyssal Mark \\n").withColor(0x5555FF),
                 Component.literal("Every 5th hit deals double damage and drags the Player towards you. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Eutrophication \\n").withColor(0x5555FF),
-                Component.literal("Applies Weakness for 3s to Players in water within a 7 block radius after hit. \\n \\n").withColor(0xFFFFFF)
+                Component.literal("Applies Weakness for 5s to Players in water within a 7 block radius after hit. \\n \\n").withColor(0xFFFFFF)
                // Component.translatable("item.disenchanted.lore.scylla").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
         )));
 

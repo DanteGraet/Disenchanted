@@ -72,7 +72,7 @@ public class SkyFractureItem extends Item {
                         target_player.getX(),
                         target_player.getY(),
                         target_player.getZ(),
-                        SoundEvents.ANVIL_BREAK,
+                        SoundEvents.IRON_GOLEM_REPAIR,
                         SoundSource.MASTER,
                         1.0F,
                         0.6F
