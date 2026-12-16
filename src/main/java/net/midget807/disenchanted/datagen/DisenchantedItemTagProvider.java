@@ -275,6 +275,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
 
         tag(INNATE_FORTUNE)
                 .addTag(GOLDEN_TOOLS)
+                .addTag(NETHERITE_TOOLS)
         ;
 
         tag(INNATE_BLAST_PROTECTION)
