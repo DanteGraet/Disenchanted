@@ -7,11 +7,12 @@
     "EnchantingTableBlockMixin",
     "GrindstoneBlockMixin",
     "HealOrHarmMobEffectMixin",
+    "ItemMixin",
+    "MaceDamageCapMixin",
     "MobEffectsMixin",
     "PufferfishMixin",
     "RecipeManagerAccessor",
     "SpawnEggItemMixin",
-    "MaceDamageCapMixin",
     "accessor.AbstractArrowAccessor",
     "accessor.ProjectileAccessor"
   ],
