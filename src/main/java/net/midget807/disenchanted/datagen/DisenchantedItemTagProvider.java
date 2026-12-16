@@ -258,6 +258,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 );
         tag(ItemTags.ARROWS)
                 .addTag(ARROWS);
+
         tag(PRICKLY)
                 .add(
                         getResourceKey(Items.CACTUS),
@@ -266,6 +267,64 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 )
                 .forceAddTag(ItemTags.SWORDS)
                 .forceAddTag(ItemTags.SPEARS);
-    }
 
+        tag(INNATE_SILK_TOUCH)
+                .addTag(COPPER_TOOLS)
+                .addTag(DIAMOND_TOOLS)
+        ;
+
+        tag(INNATE_FORTUNE)
+                .addTag(GOLDEN_TOOLS)
+        ;
+
+        tag(INNATE_BLAST_PROTECTION)
+                .addTag(IRON_ARMOR)
+        ;
+
+        tag(INNATE_PROJECTILE_PROTECTION)
+                .addTag(CHAINMAIL_ARMOR)
+                .addTag(DIAMOND_ARMOR)
+        ;
+
+        tag(INNATE_FIRE_PROTECTION)
+                .addTag(NETHERITE_ARMOR)
+        ;
+
+
+        tag(INNATE_BANE_OF_ARTHROPODS)
+                .addTag(WOODEN_WEAPONS)
+                .add(getResourceKey(Items.WOODEN_AXE))
+        ;
+
+        tag(INNATE_KNOCKBACK)
+                .addTag(STONE_WEAPONS)
+                .add(getResourceKey(Items.STONE_AXE))
+        ;
+
+        tag(INNATE_SWEEPING_EDGE)
+                .add(getResourceKey(Items.COPPER_SWORD))
+        ;
+
+        tag(INNATE_SMITE)
+                .addTag(DIAMOND_WEAPONS)
+        ;
+
+        tag(INNATE_LOYALTY)
+                .add(getResourceKey(Items.TRIDENT))
+        ;
+
+        tag(HAS_INNATE_ENCHANTMENTS)
+                .addTag(INNATE_SILK_TOUCH)
+                .addTag(INNATE_FORTUNE)
+                .addTag(INNATE_BLAST_PROTECTION)
+                .addTag(INNATE_PROJECTILE_PROTECTION)
+                .addTag(INNATE_FIRE_PROTECTION)
+                .addTag(INNATE_BANE_OF_ARTHROPODS)
+                .addTag(INNATE_KNOCKBACK)
+                .addTag(INNATE_SWEEPING_EDGE)
+                .addTag(INNATE_SMITE)
+                .addTag(INNATE_LOYALTY)
+        ;
+
+    }
 }

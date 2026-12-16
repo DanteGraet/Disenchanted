@@ -17,6 +17,7 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
@@ -41,6 +42,11 @@ public class DefaultItemComponentListener {
 
             context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
             context.modify(Items.ENDER_PEARL, builder -> modifyEnderPearl(builder));
+
+            //to compensate for enchantment glint no longer affecting rarity (see ItemStackMixin) i've manually re-epic'ed these items
+            context.modify(Items.ENCHANTED_GOLDEN_APPLE, builder -> makeEpic(builder));
+            context.modify(Items.NETHER_STAR, builder -> makeEpic(builder));
+            context.modify(Items.END_CRYSTAL, builder -> makeEpic(builder));
 
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
             context.modify(Items.LEATHER_LEGGINGS, builder -> modifyLeatherLeggings(builder));
@@ -168,6 +174,73 @@ public class DefaultItemComponentListener {
                         context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
 
                     }
+
+                    if (stack.is(DisenchantedTags.Items.HAS_INNATE_ENCHANTMENTS)) {
+
+                        //context.modify(item, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,false));
+                        context.modify(item, builder -> builder.set(DataComponents.TOOLTIP_DISPLAY,
+                                builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
+                                .withHidden(DataComponents.ENCHANTMENTS, true)));
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_SILK_TOUCH)) {
+                                context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                        Component.literal("Innate Silk Touch").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                                ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_FORTUNE)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Fortune").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_BLAST_PROTECTION)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Blast Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_PROJECTILE_PROTECTION)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Projectile Protection").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_BANE_OF_ARTHROPODS)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Bane of Arthropods").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_KNOCKBACK)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Knockback").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_SWEEPING_EDGE)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Sweeping Edge").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_SMITE)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Smite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+                        if (stack.is(DisenchantedTags.Items.INNATE_LOYALTY)) {
+                            context.modify(item, builder -> builder.set(DataComponents.LORE, new ItemLore(List.of(
+                                    Component.literal("Innate Loyalty").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(Boolean.FALSE))
+                            ))));
+                        }
+
+
+
+                    }
+
+
                 }
 
                 if (stack.is(DisenchantedTags.Items.OBTAINABLE_SPAWN_EGGS)) {
@@ -248,6 +321,10 @@ public class DefaultItemComponentListener {
 
     private static void modifyWindCharge(DataComponentMap.Builder builder) {
         builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(1.5F));
+    }
+
+    private static void makeEpic(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
     }
 
     private static void modifyEnderPearl(DataComponentMap.Builder builder) {
