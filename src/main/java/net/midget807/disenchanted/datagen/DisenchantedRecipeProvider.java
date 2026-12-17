@@ -269,9 +269,28 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
 
                 //tablets
-                this.shapeless(RecipeCategory.MISC, OVERWORLD_TABLET, 1).group("equipment").requires(HARVEST_TABLET_FRAGMENT).requires(VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
-                this.shapeless(RecipeCategory.MISC, UNDERWORLD_TABLET, 1).group("equipment").requires(FORTRESS_TABLET_FRAGMENT).requires(BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
 
+                this.shaped(RecipeCategory.MISC, OVERWORLD_TABLET, 1)
+                        .group("equipment")
+                        .pattern("A  ")
+                        .pattern(" X ")
+                        .pattern("  B")
+                        .define('A',Ingredient.of(HARVEST_TABLET_FRAGMENT))
+                        .define('X',Ingredient.of(BLAZE_POWDER))
+                        .define('B',Ingredient.of(VAULT_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, UNDERWORLD_TABLET, 1)
+                        .group("equipment")
+                        .pattern("A  ")
+                        .pattern(" X ")
+                        .pattern("  B")
+                        .define('A',Ingredient.of(FORTRESS_TABLET_FRAGMENT))
+                        .define('X',Ingredient.of(BLAZE_POWDER))
+                        .define('B',Ingredient.of(BASTION_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, HARVEST_TABLET_FRAGMENT, 1)
                         .group("equipment")
