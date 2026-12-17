@@ -935,7 +935,7 @@ public class DefaultItemComponentListener {
     private static void modifyChainmailBoots(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Duelist's Boots"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.chainmail_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -977,7 +977,7 @@ public class DefaultItemComponentListener {
     private static void modifyChainmailLeggings(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Duelist's Leggings"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.chainmail_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1020,7 +1020,7 @@ public class DefaultItemComponentListener {
     private static void modifyChainmailChestplate(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Duelist's Chestplate"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.chainmail_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1062,7 +1062,7 @@ public class DefaultItemComponentListener {
     private static void modifyChainmailHelmet(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Duelist's Helmet"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.chainmail_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Chainmail Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(RARITY, Rarity.COMMON);
@@ -1084,7 +1084,7 @@ public class DefaultItemComponentListener {
     private static void modifyIronBoots(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Knight's Boots"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.iron_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1120,7 +1120,7 @@ public class DefaultItemComponentListener {
     private static void modifyIronLeggings(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Knight's Leggings"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.iron_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1157,7 +1157,7 @@ public class DefaultItemComponentListener {
     private static void modifyIronChestplate(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Knight's Chestplate"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.iron_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1209,7 +1209,7 @@ public class DefaultItemComponentListener {
     private static void modifyIronHelmet(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Knight's Helmet"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.iron_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Iron Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1247,7 +1247,7 @@ public class DefaultItemComponentListener {
     private static void modifyDiamondBoots(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Paladin's Boots"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.diamond_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -1265,7 +1265,7 @@ public class DefaultItemComponentListener {
     private static void modifyDiamondLeggings(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Paladin's Leggings"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.diamond_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -1284,7 +1284,7 @@ public class DefaultItemComponentListener {
     private static void modifyDiamondChestplate(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Paladin's Chestplate"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.diamond_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -1302,7 +1302,7 @@ public class DefaultItemComponentListener {
     private static void modifyDiamondHelmet(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Paladin's Helmet"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.diamond_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Diamond Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -1321,7 +1321,7 @@ public class DefaultItemComponentListener {
     private static void modifyNetheriteBoots(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Titan's Boots"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.netherite_boots").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1385,7 +1385,7 @@ public class DefaultItemComponentListener {
     private static void modifyNetheriteLeggings(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Titan's Leggings"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.netherite_leggings").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1449,7 +1449,7 @@ public class DefaultItemComponentListener {
     private static void modifyNetheriteChestplate(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Titan's Chestplate"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.netherite_chestplate").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1512,7 +1512,7 @@ public class DefaultItemComponentListener {
     private static void modifyNetheriteHelmet(DataComponentMap.Builder builder) {
         builder.set(ITEM_NAME, Component.literal("Titan's Helmet"));
         builder.set(LORE, new ItemLore(List.of(
-                Component.translatable("item.minecraft.netherite_helmet").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+                Component.literal("Netherite Armour").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
 
         builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
