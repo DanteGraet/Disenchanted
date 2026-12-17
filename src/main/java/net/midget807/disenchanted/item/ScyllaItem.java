@@ -5,8 +5,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -48,7 +50,7 @@ public class ScyllaItem extends TridentItem {
         mob.addEffect(
                 new MobEffectInstance(
                         MobEffects.POISON,
-                20*2,
+                20*3,
                 0,
                 false,
                 true,
@@ -59,7 +61,7 @@ public class ScyllaItem extends TridentItem {
         UUID mob_id = mob.getUUID();
         long present_mark_time = mob.level().getGameTime();
 
-        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*6) {
+        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*5) {
             abyssal_marks.put(mob_id, 0);
         }
         marking_time.put(mob_id, present_mark_time);
@@ -72,11 +74,14 @@ public class ScyllaItem extends TridentItem {
             if (mob.level() instanceof ServerLevel serverLevel) {
                 DamageSource source = attacker.createDamageSource();
                 mob.setInvulnerableTime(0);
-                mob.hurtServer(serverLevel, source, 5.5F);
+                mob.hurtServer(serverLevel, source, 6.5F);
 
                 double dx = mob.getX() - attacker.getX();
                 double dz = mob.getZ() - attacker.getZ();
                 mob.knockback(0.4, dx, dz, source, 0.0F);
+                if (mob instanceof ServerPlayer victim) {
+                    victim.connection.send(new ClientboundSetEntityMotionPacket(victim));
+                }
 
                 mob.addEffect(
                         new MobEffectInstance(
@@ -134,7 +139,7 @@ public class ScyllaItem extends TridentItem {
 
                 UUID id = target.getUUID();
                 int marks = abyssal_marks.getOrDefault(id, 0);
-                boolean recent = level.getGameTime() - marking_time.getOrDefault(id, 0L) <= 20*3;
+                boolean recent = level.getGameTime() - marking_time.getOrDefault(id, 0L) <= 20*5;
 
                 if (marks >= 1) {
                     target.addEffect(
@@ -167,7 +172,7 @@ public class ScyllaItem extends TridentItem {
 
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 4.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 5.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_movement"),1.0,AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_fall_reduction"), -0.3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)

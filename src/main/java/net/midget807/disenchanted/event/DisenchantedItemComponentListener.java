@@ -313,7 +313,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("d").withColor(0x3FFEF6),
                 Component.literal("e \\n \\n").withColor(0x55FFFF),
                 Component.literal("Hadal Blight \\n").withColor(0x5555FF),
-                Component.literal("On hit applies Poison for 2s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("On hit applies Poison for 3s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Abyssal Mark \\n").withColor(0x5555FF),
                 Component.literal("Every 5th hit deals double damage and drags the Player towards you. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Eutrophication \\n").withColor(0x5555FF),
