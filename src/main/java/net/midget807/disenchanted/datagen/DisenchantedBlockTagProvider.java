@@ -27,8 +27,8 @@ public class DisenchantedBlockTagProvider extends FabricTagsProvider.BlockTagsPr
                 .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON))
         ;
 
-        tag(BlockTags.ENDERMAN_HOLDABLE)
-                .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON))
-        ;
+        //tag(BlockTags.ENDERMAN_HOLDABLE)
+        //        .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON))
+        //;
     }
 }

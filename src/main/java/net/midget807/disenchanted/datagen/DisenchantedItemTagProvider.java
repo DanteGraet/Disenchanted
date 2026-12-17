@@ -226,7 +226,8 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK),
                 getResourceKey(LONGBOW),
                 getResourceKey(HEAVY_CROSSBOW),
-                getResourceKey(TERMINATOR)
+                getResourceKey(TERMINATOR),
+                getResourceKey(COBWEB_CLEANERS)
         );
 
         tag(MYTHICS).add(
@@ -339,6 +340,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(INNATE_SWEEPING_EDGE)
                 .addTag(INNATE_SMITE)
                 .addTag(INNATE_LOYALTY)
+
         ;
 
 

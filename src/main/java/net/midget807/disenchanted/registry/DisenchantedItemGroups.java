@@ -54,6 +54,10 @@ public class DisenchantedItemGroups {
             output.accept(ECHO_ARROW);
         });
 
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
+            output.insertAfter(SHEARS, COBWEB_CLEANERS);
+        });
+
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
             output.insertAfter(MELON, DisenchantedBlocks.GLISTERING_MELON);
         });

@@ -29,6 +29,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.Tool;
@@ -120,6 +121,8 @@ public class DisenchantedItems {
     public static final Item RICOCHET_ARROW = register("ricochet_arrow", RicochetArrowItem::new);
     public static final Item MAGIC_ARROW = register("magic_arrow", MagicArrowItem::new);
     public static final Item ECHO_ARROW = register("echo_arrow", EchoArrowItem::new);
+
+    public static final Item COBWEB_CLEANERS = register("cobweb_cleaners", properties -> new ShearsItem(properties.component(DataComponents.TOOL, ShearsItem.createToolProperties())));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);
