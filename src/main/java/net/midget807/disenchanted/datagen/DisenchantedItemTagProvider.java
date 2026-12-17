@@ -3,6 +3,7 @@ package net.midget807.disenchanted.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
+import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -222,7 +223,10 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 getResourceKey(Items.SHEARS),
                 getResourceKey(Items.SHIELD),
                 getResourceKey(Items.TRIDENT),
-                getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
+                getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK),
+                getResourceKey(LONGBOW),
+                getResourceKey(HEAVY_CROSSBOW),
+                getResourceKey(TERMINATOR)
         );
 
         tag(MYTHICS).add(
@@ -331,6 +335,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(INNATE_FIRE_PROTECTION)
                 .addTag(INNATE_BANE_OF_ARTHROPODS)
                 .addTag(INNATE_KNOCKBACK)
+                .addTag(INNATE_KNOCKBACK_II)
                 .addTag(INNATE_SWEEPING_EDGE)
                 .addTag(INNATE_SMITE)
                 .addTag(INNATE_LOYALTY)

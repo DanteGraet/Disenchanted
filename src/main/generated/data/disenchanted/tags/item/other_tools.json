@@ -10,6 +10,9 @@
     "minecraft:shears",
     "minecraft:shield",
     "minecraft:trident",
-    "minecraft:warped_fungus_on_a_stick"
+    "minecraft:warped_fungus_on_a_stick",
+    "disenchanted:longbow",
+    "disenchanted:heavy_crossbow",
+    "disenchanted:terminator"
   ]
 }
