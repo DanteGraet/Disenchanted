@@ -1092,7 +1092,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_boots"),
-                                1,
+                                2,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.FEET
@@ -1128,7 +1128,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_leggings"),
-                                6,
+                                5,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.LEGS
