@@ -375,7 +375,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH_BUCKET, 1)
                         .requires(PUFFERFISH)
-                        .requires(WATER_BUCKET)
+                        .requires(BUCKET)
                         .unlockedBy("has_pufferfish", this.has(PUFFERFISH))
                         .unlockedBy("has_bucket", this.has(WATER_BUCKET))
                         .save(this.output);
