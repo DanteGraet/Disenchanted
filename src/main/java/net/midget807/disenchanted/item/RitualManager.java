@@ -29,7 +29,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20*15;
+    public static final long RITUAL_TICKS = 20*15*60;
 
     private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
