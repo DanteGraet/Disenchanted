@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AbstractArrowMixin",
+    "AbstractContainerMenuMixin",
     "ChestMenuMixin",
     "EnchantingTableBlockMixin",
     "GrindstoneBlockMixin",
@@ -26,6 +27,7 @@
   },
   "client": [
     "client.AbstractClientPlayerMixin",
+    "client.AbstractContainerScreenMixin",
     "client.AvatarRendererMixin"
   ]
 }

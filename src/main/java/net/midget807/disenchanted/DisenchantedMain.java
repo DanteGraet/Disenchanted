@@ -30,10 +30,10 @@ public class DisenchantedMain implements ModInitializer {
 
 		LOGGER.info("Hello Fabric world!");
 
+		DisenchantedDataComponents.registerModDataComponents();
 		DisenchantedItems.registerModItems();
 		DisenchantedBlocks.registerModBlocks();
 		DisenchantedItemGroups.registerModItemGroups();
-		DisenchantedDataComponents.registerModDataComponents();
 		DisenchantedStats.registerModStats();
 		DisenchantedMenus.registerModMenus();
 		DisenchantedRecipes.registerModRecipes();
@@ -42,6 +42,7 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedDamageTypes.registerModDamageTypes();
 		DisenchantedParticles.registerModParticles();
 		DisenchantedSounds.registerModSounds();
+		DisenchantedNetworking.registerModNetworkingServerside();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();

@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemProvider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.component.ContainerComponent;
 import net.minecraft.world.item.component.GrowableMutableContainer;
 import net.minecraft.world.item.slot.SlotSelector;
@@ -26,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -34,9 +37,10 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
     public static final Codec<TripleShotContents> CODEC = ItemStackTemplate.CODEC.listOf().xmap(TripleShotContents::new, contents -> contents.items);
     public static final StreamCodec<RegistryFriendlyByteBuf, TripleShotContents> STREAM_CODEC = ItemStackTemplate.STREAM_CODEC
             .apply(ByteBufCodecs.list())
-            .map(TripleShotContents::new, contents -> contents.items());
+            .map(TripleShotContents::new, contents -> contents.items);
     private static final int NO_STACK_INDEX = -1;
     public static final int NO_SELECTED_ITEM_INDEX = -1;
+    public static final Fraction MAX_STORAGE_INCREASE = Fraction.getFraction(1, 3);
     private final List<ItemStackTemplate> items;
     private final int selectedItem;
     private final Supplier<DataResult<Fraction>> weight;
@@ -62,24 +66,27 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
                 }
                 weight = weight.add(itemWeight.getOrThrow().multiplyBy(Fraction.getFraction(stack.count(), 1)));
             }
+
+            return DataResult.success(weight);
         } catch (ArithmeticException exception) {
             return DataResult.error(() -> "Excessive total triple shot weight");
         }
-        return null;
     }
 
     private static DataResult<Fraction> getWeight(ItemInstance item) {
         TripleShotContents tripleShotContents = item.get(DisenchantedDataComponents.TRIPLE_SHOT_CONTENTS);
-
-        return DataResult.success(Fraction.getFraction(1, item.getMaxStackSize()));
+        Fraction weight = Fraction.getFraction(1, item.getMaxStackSize()).multiplyBy(MAX_STORAGE_INCREASE);
+        return DataResult.success(weight);
     }
 
-    public static boolean canItemBeInBundle(ItemStack itemToAdd) {
-        return !itemToAdd.isEmpty() && itemToAdd.getItem().canFitInsideContainerItems() && !itemToAdd.is(ItemTags.ARROWS);
+    public static boolean canItemBeInCrossbow(ItemStack itemToAdd) {
+        return !itemToAdd.isEmpty() && itemToAdd.getItem().canFitInsideContainerItems() && itemToAdd.is(ItemTags.ARROWS);
     }
 
     public int getNumberOfItemsToShow() {
-        return 3;
+        int numberOfItemStacks = this.size();
+        int availableItemsToShow = Math.min(numberOfItemStacks, 3);
+        return availableItemsToShow;
     }
 
     @Override
@@ -196,10 +203,27 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
             Fraction remainingWeight = Fraction.ONE.subtract(this.weight);
             return Math.max(remainingWeight.divideBy(itemWeight).intValue(), 0);
         }
+
         public int tryInsert(final ItemStack itemsToAdd) {
-            if (!TripleShotContents.canItemBeInBundle(itemsToAdd)) {
+            if (!TripleShotContents.canItemBeInCrossbow(itemsToAdd)) {
                 return 0;
             }
+            boolean matches = false;
+            if (this.size() >= 3) {
+                for (ItemStack item : this.items) {
+                    if (ItemStack.isSameItemSameComponents(itemsToAdd, item)) {
+                        DisenchantedMain.LOGGER.info("Item to add: {} {} matches Item: {} {}", itemsToAdd, itemsToAdd.getComponents(), item, item.getComponents());
+                        matches = true;
+                    }
+                    if (matches) {
+                        break;
+                    }
+                }
+                if (!matches) {
+                    return 0;
+                }
+            }
+            DisenchantedMain.LOGGER.info("Inserting {} passed", itemsToAdd);
 
             DataResult<Fraction> maybeItemWeight = TripleShotContents.getWeight(itemsToAdd);
             if (maybeItemWeight.isError()) {
@@ -228,13 +252,27 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
 
         public int tryTransfer(final Slot slot, final Player player) {
             ItemStack other = slot.getItem();
+            boolean matches = false;
+            if (this.size() >= 3) {
+                for (ItemStack item : this.items) {
+                    if (ItemStack.isSameItemSameComponents(other, item)) {
+                        matches = true;
+                    }
+                    if (matches) {
+                        break;
+                    }
+                }
+                if (!matches) {
+                    return 0;
+                }
+            }
             DataResult<Fraction> itemWeight = TripleShotContents.getWeight(other);
             if (itemWeight.isError()) {
                 return 0;
             }
 
             int maxAmount = this.getMaxAmountToAdd(itemWeight.getOrThrow());
-            return TripleShotContents.canItemBeInBundle(other) ? this.tryInsert(slot.safeTake(other.getCount(), maxAmount, player)) : 0;
+            return TripleShotContents.canItemBeInCrossbow(other) ? this.tryInsert(slot.safeTake(other.getCount(), maxAmount, player)) : 0;
         }
 
         public void toggleSelectedItem(final int selectedItem) {
@@ -312,7 +350,7 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
         }
 
         private static @org.jspecify.annotations.Nullable Fraction getWeightWithAddedItems(final Fraction weight, final ItemStack itemsToAdd) {
-            if (TripleShotContents.canItemBeInBundle(itemsToAdd)) {
+            if (TripleShotContents.canItemBeInCrossbow(itemsToAdd)) {
                 DataResult<Fraction> itemWeight = TripleShotContents.getWeight(itemsToAdd);
                 if (itemWeight.isError()) {
                     return null;

@@ -64,6 +64,7 @@
   "item.disenchanted.gilded_plating": "Gilded Plating",
   "item.disenchanted.harvest_tablet_fragment": "Harvest Tablet Fragment",
   "item.disenchanted.heavy_crossbow": "Heavy Crossbow",
+  "item.disenchanted.heavy_crossbow.empty.description": "Can hold up to 3 stacks of Arrows",
   "item.disenchanted.heavy_crystal": "Heavy Crystal",
   "item.disenchanted.high_tensile_string": "High Tensile String",
   "item.disenchanted.infernal_shard": "Infernal Shard",
