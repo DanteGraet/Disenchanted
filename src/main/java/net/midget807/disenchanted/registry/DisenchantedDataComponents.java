@@ -6,6 +6,7 @@ import net.midget807.disenchanted.component.BypassedAttributeTooltip;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.component.SubnameTooltip;
 import net.midget807.disenchanted.component.TripleShotContents;
+import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,7 @@ public class DisenchantedDataComponents {
     public static final DataComponentType<TripleShotContents> TRIPLE_SHOT_CONTENTS = register(
             "triple_shot_contents", b -> b.persistent(TripleShotContents.CODEC).networkSynchronized(TripleShotContents.STREAM_CODEC).cacheEncoding()
     );
+    public static final DataComponentType<TripleShotProjectiles> TRIPLE_SHOT_PROJECTILES = register("triple_shot_projectiles", b -> b.persistent(TripleShotProjectiles.CODEC).networkSynchronized(TripleShotProjectiles.STREAM_CODEC).cacheEncoding());
 
     private static <T> DataComponentType<T> register(final String name, final UnaryOperator<DataComponentType.Builder<T>> builder) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, DisenchantedMain.id(name), builder.apply(DataComponentType.builder()).build());
