@@ -20,6 +20,7 @@ import net.midget807.disenchanted.item.arrow.MagicArrowItem;
 import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.midget807.disenchanted.item.arrow.WarpArrowItem;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,11 +30,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -58,6 +62,9 @@ public class DisenchantedItems {
 
     public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new
             DraconianEdgeItem(properties
+            .component(DataComponents.TOOL, new Tool(List.of(
+                    Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
+            ), 1.0F, 2, false))
                     .attributes(DraconianEdgeItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
@@ -72,6 +79,9 @@ public class DisenchantedItems {
 
     public static final Item SCYLLA = register("scylla", properties -> new
             ScyllaItem(properties
+            .component(DataComponents.TOOL, new Tool(List.of(
+                    Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
+            ), 1.0F, 2, false))
                     .attributes(ScyllaItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
