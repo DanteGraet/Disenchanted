@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "disenchanted:high_tensile_string",
+    "I": "disenchanted:reinforced_iron_plating",
+    "L": "#minecraft:logs",
+    "X": "minecraft:crossbow"
+  },
+  "pattern": [
+    " IL",
+    "IH ",
+    "L X"
+  ],
+  "result": {
+    "id": "disenchanted:heavy_crossbow"
+  }
+}

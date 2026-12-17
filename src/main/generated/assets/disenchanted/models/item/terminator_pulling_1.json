@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "disenchanted:item/terminator_pulling_1"
+  }
+}

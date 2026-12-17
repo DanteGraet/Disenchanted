@@ -111,6 +111,7 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("jei.disenchanted.fletching", "Fletching");
 
         addSoundEvent(translationBuilder, DisenchantedSounds.SONAR_PULSE, "Sonar pulses");
+        addSoundEvent(translationBuilder, DisenchantedSounds.HAHA, "Get fucked buddy");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>

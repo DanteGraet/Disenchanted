@@ -54,6 +54,9 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateBow(LONGBOW);
         itemModelGenerators.generateCrossbow(HEAVY_CROSSBOW);
+        itemModelGenerators.generateBow(TERMINATOR);
+        itemModelGenerators.createFlatItemModel(TERMINATOR, ModelTemplates.BOW);
+        itemModelGenerators.generateFlatItem(HIGH_TENSILE_STRING, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.createFlatItemModel(HEAVY_CROSSBOW, ModelTemplates.CROSSBOW);
         itemModelGenerators.generateFlatItem(FROST_ARROW, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(EXPLOSIVE_ARROW, ModelTemplates.FLAT_ITEM);

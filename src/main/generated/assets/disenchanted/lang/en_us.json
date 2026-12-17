@@ -65,6 +65,7 @@
   "item.disenchanted.harvest_tablet_fragment": "Harvest Tablet Fragment",
   "item.disenchanted.heavy_crossbow": "Heavy Crossbow",
   "item.disenchanted.heavy_crystal": "Heavy Crystal",
+  "item.disenchanted.high_tensile_string": "High Tensile String",
   "item.disenchanted.infernal_shard": "Infernal Shard",
   "item.disenchanted.longbow": "Longbow",
   "item.disenchanted.lore.abyssopalegic_shard": "Holds the enchanted power of Scylla.",
@@ -90,9 +91,11 @@
   "item.disenchanted.smithing_template.netherite_upgrade.applies_to": "Iron Equipment",
   "item.disenchanted.smithing_template.netherite_upgrade.base_slot_description": "Add iron armor, weapon, or tool",
   "item.disenchanted.smithing_template.netherite_upgrade.ingredients": "Netherite Ingot",
+  "item.disenchanted.terminator": "Terminator",
   "item.disenchanted.underworld_tablet": "Underworld Tablet",
   "item.disenchanted.vault_tablet_fragment": "Vault Tablet Fragment",
   "item.disenchanted.warp_arrow": "Warp Arrow",
   "jei.disenchanted.fletching": "Fletching",
+  "sound.disenchanted.haha": "Get fucked buddy",
   "sound.disenchanted.sonar_pulse": "Sonar pulses"
 }

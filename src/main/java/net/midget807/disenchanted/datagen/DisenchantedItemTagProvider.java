@@ -13,6 +13,8 @@ import java.util.concurrent.CompletableFuture;
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
 import static net.midget807.disenchanted.registry.DisenchantedItems.getResourceKey;
 import static net.midget807.disenchanted.util.DisenchantedTags.Items.*;
+import static net.midget807.disenchanted.util.DisenchantedTags.Items.GOLDEN_WEAPONS;
+import static net.minecraft.references.ItemIds.*;
 
 public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
@@ -221,7 +223,10 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 getResourceKey(Items.SHEARS),
                 getResourceKey(Items.SHIELD),
                 getResourceKey(Items.TRIDENT),
-                getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
+                getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK),
+                getResourceKey(LONGBOW),
+                getResourceKey(HEAVY_CROSSBOW),
+                getResourceKey(TERMINATOR)
         );
 
         tag(MYTHICS).add(
@@ -304,12 +309,18 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .add(getResourceKey(Items.STONE_AXE))
         ;
 
+        tag(INNATE_KNOCKBACK_II)
+                .add(getResourceKey(Items.STONE_SHOVEL))
+                .add(getResourceKey(Items.STONE_HOE))
+        ;
+
         tag(INNATE_SWEEPING_EDGE)
                 .add(getResourceKey(Items.COPPER_SWORD))
         ;
 
         tag(INNATE_SMITE)
                 .addTag(DIAMOND_WEAPONS)
+                .add(getResourceKey(Items.DIAMOND_AXE))
         ;
 
         tag(INNATE_LOYALTY)
@@ -324,14 +335,44 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(INNATE_FIRE_PROTECTION)
                 .addTag(INNATE_BANE_OF_ARTHROPODS)
                 .addTag(INNATE_KNOCKBACK)
+                .addTag(INNATE_KNOCKBACK_II)
                 .addTag(INNATE_SWEEPING_EDGE)
                 .addTag(INNATE_SMITE)
                 .addTag(INNATE_LOYALTY)
         ;
 
 
-        tag(ItemTags.PIGLIN_LOVED)
-                .add(DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON.asItem()))
-        ;
+        tag(ItemTags.PIGLIN_LOVED).add(
+                DisenchantedBlocks.getResourceKey(DisenchantedBlocks.GLISTERING_MELON.asItem())
+        );
+
+        tag(GLINTLESS)
+                .addTag(WOODEN_TOOLS)
+                .addTag(STONE_TOOLS)
+                .addTag(IRON_TOOLS)
+                .addTag(GOLDEN_TOOLS)
+                .addTag(WOODEN_WEAPONS)
+                .addTag(STONE_WEAPONS)
+                .addTag(IRON_WEAPONS)
+                .addTag(GOLDEN_WEAPONS)
+                .addTag(LEATHER_ARMOR)
+                .addTag(CHAINMAIL_ARMOR)
+                .addTag(IRON_ARMOR)
+                .addTag(GOLDEN_ARMOR)
+                .add(
+                        SHEARS,
+                        FLINT_AND_STEEL,
+                        SHIELD,
+                        FISHING_ROD,
+                        ELYTRA,
+                        CARROT_ON_A_STICK,
+                        WARPED_FUNGUS_ON_A_STICK,
+                        BOW,
+                        getResourceKey(LONGBOW),
+                        CROSSBOW,
+                        getResourceKey(HEAVY_CROSSBOW)
+                );
+
+        tag(NO_ENDERCHEST).addTag(MYTHICS);
     }
 }

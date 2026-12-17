@@ -16,6 +16,6 @@ public abstract class AbstractClientPlayerMixin extends Player {
     }
     @ModifyExpressionValue(method = "getFieldOfViewModifier", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"))
     private boolean disenchanted$modifyFOVWithItem(boolean original) {
-        return original || this.getUseItem().is(DisenchantedItems.LONGBOW);
+        return original || this.getUseItem().is(DisenchantedItems.LONGBOW) || this.getUseItem().is(DisenchantedItems.TERMINATOR);
     }
 }

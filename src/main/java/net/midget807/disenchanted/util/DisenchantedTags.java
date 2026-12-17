@@ -69,6 +69,7 @@ public class DisenchantedTags {
 
         public static final TagKey<Item> INNATE_BANE_OF_ARTHROPODS = createTag("innate_bane_of_arthropods");
         public static final TagKey<Item> INNATE_KNOCKBACK = createTag("innate_knockback");
+        public static final TagKey<Item> INNATE_KNOCKBACK_II = createTag("innate_knockback_ii");
         public static final TagKey<Item> INNATE_SWEEPING_EDGE = createTag("innate_sweeping_edge");
         public static final TagKey<Item> INNATE_SMITE = createTag("innate_smite");
         
@@ -77,6 +78,9 @@ public class DisenchantedTags {
         public static final TagKey<Item> HAS_INNATE_ENCHANTMENTS = createTag("has_innate_enchantments");
 
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
+
+        public static final TagKey<Item> GLINTLESS = createTag("glintless");
+        public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

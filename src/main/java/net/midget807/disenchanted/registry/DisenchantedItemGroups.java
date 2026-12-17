@@ -34,6 +34,9 @@ public class DisenchantedItemGroups {
                     INFERNAL_SHARD,
                     FRACTURED_SHARD
             );
+            output.insertAfter(STRING,
+                    HIGH_TENSILE_STRING
+            );
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
@@ -50,5 +53,10 @@ public class DisenchantedItemGroups {
             output.accept(MAGIC_ARROW);
             output.accept(ECHO_ARROW);
         });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
+            output.insertAfter(MELON, DisenchantedBlocks.GLISTERING_MELON);
+        });
+
     }
 }
