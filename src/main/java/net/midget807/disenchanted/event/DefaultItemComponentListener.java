@@ -53,7 +53,6 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
-            context.modify(Items.GOLDEN_APPLE, builder -> modifyGoldenApple(builder));
             context.modify(Items.ENDER_PEARL, builder -> modifyEnderPearl(builder));
 
             //to compensate for enchantment glint no longer affecting rarity (see ItemStackMixin) i've manually re-epic'ed these items
@@ -421,10 +420,6 @@ public class DefaultItemComponentListener {
 
     private static void modifyWindCharge(DataComponentMap.Builder builder) {
         builder.set(USE_COOLDOWN, new UseCooldown(1.5F));
-    }
-
-    private static void modifyGoldenApple(DataComponentMap.Builder builder) {
-        builder.set(USE_COOLDOWN, new UseCooldown(5F));
     }
 
     private static void makeEpic(DataComponentMap.Builder builder) {
