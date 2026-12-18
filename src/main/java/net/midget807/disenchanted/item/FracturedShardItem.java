@@ -1,6 +1,8 @@
 package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -33,16 +35,10 @@ public class FracturedShardItem extends Item {
         ItemStack itemStack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
 
-        if (!RitualManager.isRitualTime()) {
-            if (player != null) {
-                player.sendSystemMessage(
-                        Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm, smh\""));
-            }
-            return InteractionResult.FAIL;
-        }
-
         if (level.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE)) {
             if (level instanceof ServerLevel serverLevel) {
+
+
 
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
@@ -51,14 +47,31 @@ public class FracturedShardItem extends Item {
 
                         player.sendSystemMessage(message);
 
-                            serverLevel.playSound(
-                                    null,
-                                    pos,
-                                    SoundEvents.ALLAY_HURT,
-                                    SoundSource.BLOCKS,
-                                    0.4F,
-                                    0.5F
-                            );
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ALLAY_HURT,
+                                SoundSource.BLOCKS,
+                                0.4F,
+                                0.5F
+                        );
+
+                    }
+                    return InteractionResult.FAIL;
+
+                } else if (!RitualManager.isRitualTime()) {
+                    if (player != null) {
+                        player.sendSystemMessage(
+                                Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm? smh\"").withColor(0x808080));
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                DisenchantedSounds.CAT_LAUGH,
+                                SoundSource.MASTER,
+                                0.4F,
+                                1F
+                        );
 
                     }
                     return InteractionResult.FAIL;
