@@ -236,7 +236,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Resistance Scorch \\n").withColor(0xAA0000),
                 Component.literal("Every hit reduces a Player's Fire Resistance By 60s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Vermillion Veil \\n").withColor(0xAA0000),
-                Component.literal("When falling below 3 Hearts, gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
+                Component.literal("When falling below 3 Hearts, gain Resistance 3 For 5s. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
                 Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),

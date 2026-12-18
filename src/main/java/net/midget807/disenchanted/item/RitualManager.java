@@ -58,12 +58,6 @@ public class RitualManager {
         return !now.isBefore(WINDOW_START) && now.isBefore(WINDOW_END);
     }
 
-    private static final int MIN_PLAYERS = 4;
-
-    public static boolean hasEnoughPlayers(MinecraftServer server) {
-        return server.getPlayerList().getPlayerCount() >= MIN_PLAYERS;
-    }
-
     private record Announcement(String dimension, long tick, String message) {
     }
 
