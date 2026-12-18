@@ -1,9 +1,15 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "group": "equipment",
-  "ingredients": [
-    "disenchanted:harvest_tablet_fragment",
-    "disenchanted:vault_tablet_fragment"
+  "key": {
+    "A": "disenchanted:harvest_tablet_fragment",
+    "B": "disenchanted:vault_tablet_fragment",
+    "X": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    "A  ",
+    " X ",
+    "  B"
   ],
   "result": {
     "id": "disenchanted:overworld_tablet"

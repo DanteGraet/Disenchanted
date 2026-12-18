@@ -1,6 +1,7 @@
 package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.component.TripleShotContents;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
 import net.midget807.disenchanted.item.AbyssopalegicShardItem;
 import net.midget807.disenchanted.item.AerialiteShardItem;
@@ -62,9 +63,10 @@ public class DisenchantedItems {
 
     public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new
             DraconianEdgeItem(properties
-            .component(DataComponents.TOOL, new Tool(List.of(
-                    Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
-            ), 1.0F, 2, false))
+                    .stacksTo(1)
+                    .component(DataComponents.TOOL, new Tool(List.of(
+                            Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
+                    ), 1.0F, 2, false))
                     .attributes(DraconianEdgeItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
@@ -72,23 +74,26 @@ public class DisenchantedItems {
 
     public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new
             SkyFractureItem(properties
+                    .stacksTo(1)
                     .spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F).attributes(SkyFractureItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
 
     public static final Item SCYLLA = register("scylla", properties -> new
-            ScyllaItem(properties
-            .component(DataComponents.TOOL, new Tool(List.of(
-                    Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
-            ), 1.0F, 2, false))
+                    ScyllaItem(properties
+                    .stacksTo(1)
+                    .component(DataComponents.TOOL, new Tool(List.of(
+                            Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15.0F)
+                    ), 1.0F, 2, false))
                     .attributes(ScyllaItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
 
     public static final Item AEROLITE_MACE = register("aerolite_mace", properties -> new
-            Item(properties
+                    Item(properties
+                    .stacksTo(1)
                     .sword(ToolMaterial.NETHERITE, 2.0F, -2F)
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
@@ -101,9 +106,13 @@ public class DisenchantedItems {
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
 
     public static final Item HIGH_TENSILE_STRING = register("high_tensile_string", Item::new);
-    public static final Item LONGBOW = register("longbow", LongbowItem::new);
-    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", HeavyCrossbowItem::new);
-    public static final Item TERMINATOR = register("terminator", TerminatorItem::new);
+    public static final Item LONGBOW = register("longbow", properties -> new LongbowItem(properties.stacksTo(1)));
+    public static final Item HEAVY_CROSSBOW = register("heavy_crossbow", properties -> new HeavyCrossbowItem(
+            properties
+                    .stacksTo(1)
+                    .component(DisenchantedDataComponents.TRIPLE_SHOT_CONTENTS, TripleShotContents.EMPTY)
+    ));
+    public static final Item TERMINATOR = register("terminator", properties -> new TerminatorItem(properties.stacksTo(1)));
 
     public static final Item FROST_ARROW = register("frost_arrow", FrostArrowItem::new);
     public static final Item EXPLOSIVE_ARROW = register("explosive_arrow", ExplosiveArrowItem::new);

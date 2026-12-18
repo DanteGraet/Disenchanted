@@ -100,6 +100,7 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addMythicsAdvancement(translationBuilder, "draconian_edge", "Sword of the Inferno", "Wield the Draconian Edge");
 
         translationBuilder.add("item.disenchanted.custom_arrow_loadable", "Cannot be loaded in Crossbow");
+        translationBuilder.add("item.disenchanted.heavy_crossbow.empty.description", "Can hold up to 3 stacks of Arrows");
         addCustomArrowDesciption(translationBuilder, FROST_ARROW, "Freezes water and slows enemies temporarily.");
         addCustomArrowDesciption(translationBuilder, EXPLOSIVE_ARROW, "Explodes on impact.");
         addCustomArrowDesciption(translationBuilder, RICOCHET_ARROW, "Bounces off blocks twice before landing.");

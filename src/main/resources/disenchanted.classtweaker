@@ -1,3 +1,4 @@
 classTweaker  v1  official
 
 accessible class net/minecraft/world/effect/HealOrHarmMobEffect
+accessible method net/minecraft/world/item/CrossbowItem tryLoadProjectiles (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)Z
