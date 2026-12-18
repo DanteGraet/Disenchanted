@@ -3,6 +3,8 @@ package net.midget807.disenchanted.item;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -45,6 +47,21 @@ public class RitualManager {
 
     public static boolean isClaimed(String id) {
         return CLAIMED.containsKey(id);
+    }
+
+    private static final ZoneId RITUAL_ZONE = ZoneId.of("Australia/Adelaide");
+    private static final LocalTime WINDOW_START = LocalTime.of(19, 0);
+    private static final LocalTime WINDOW_END = LocalTime.of(22, 0);
+
+    public static boolean isRitualTime() {
+        LocalTime now = ZonedDateTime.now(RITUAL_ZONE).toLocalTime();
+        return !now.isBefore(WINDOW_START) && now.isBefore(WINDOW_END);
+    }
+
+    private static final int MIN_PLAYERS = 4;
+
+    public static boolean hasEnoughPlayers(MinecraftServer server) {
+        return server.getPlayerList().getPlayerCount() >= MIN_PLAYERS;
     }
 
     private record Announcement(String dimension, long tick, String message) {
