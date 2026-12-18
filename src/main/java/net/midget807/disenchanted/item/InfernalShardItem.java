@@ -29,10 +29,19 @@ public class InfernalShardItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
 
+
         Level level = context.getLevel();
         Player player = context.getPlayer();
         ItemStack itemStack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
+
+        if (!RitualManager.isRitualTime()) {
+            if (player != null) {
+                player.sendSystemMessage(
+                        Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm, smh\""));
+            }
+            return InteractionResult.FAIL;
+        }
 
         if (level.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE)) {
             if (level instanceof ServerLevel serverLevel) {
