@@ -286,9 +286,9 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(NETHERITE_TOOLS)
         ;
 
-        tag(INNATE_BLAST_PROTECTION)
-                .addTag(IRON_ARMOR)
-        ;
+        //tag(INNATE_BLAST_PROTECTION)
+                //.addTag(IRON_ARMOR)
+        //;
 
         tag(INNATE_PROJECTILE_PROTECTION)
                 .addTag(CHAINMAIL_ARMOR)
@@ -331,7 +331,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         tag(HAS_INNATE_ENCHANTMENTS)
                 .addTag(INNATE_SILK_TOUCH)
                 .addTag(INNATE_FORTUNE)
-                .addTag(INNATE_BLAST_PROTECTION)
+                //.addTag(INNATE_BLAST_PROTECTION)
                 .addTag(INNATE_PROJECTILE_PROTECTION)
                 .addTag(INNATE_FIRE_PROTECTION)
                 .addTag(INNATE_BANE_OF_ARTHROPODS)
