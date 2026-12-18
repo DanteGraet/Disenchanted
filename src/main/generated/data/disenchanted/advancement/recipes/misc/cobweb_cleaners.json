@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fragment": {
+    "has_shears": {
       "conditions": {
         "items": [
           {
-            "items": "#disenchanted:tablet_fragments"
+            "items": "minecraft:shears"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "disenchanted:harvest_tablet_fragment"
+        "recipes": "disenchanted:cobweb_cleaners"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fragment"
+      "has_shears"
     ]
   ],
   "rewards": {
     "recipes": [
-      "disenchanted:harvest_tablet_fragment"
+      "disenchanted:cobweb_cleaners"
     ]
   }
 }

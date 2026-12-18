@@ -226,7 +226,8 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK),
                 getResourceKey(LONGBOW),
                 getResourceKey(HEAVY_CROSSBOW),
-                getResourceKey(TERMINATOR)
+                getResourceKey(TERMINATOR),
+                getResourceKey(COBWEB_CLEANERS)
         );
 
         tag(MYTHICS).add(
@@ -285,9 +286,9 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(NETHERITE_TOOLS)
         ;
 
-        tag(INNATE_BLAST_PROTECTION)
-                .addTag(IRON_ARMOR)
-        ;
+        //tag(INNATE_BLAST_PROTECTION)
+                //.addTag(IRON_ARMOR)
+        //;
 
         tag(INNATE_PROJECTILE_PROTECTION)
                 .addTag(CHAINMAIL_ARMOR)
@@ -330,7 +331,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         tag(HAS_INNATE_ENCHANTMENTS)
                 .addTag(INNATE_SILK_TOUCH)
                 .addTag(INNATE_FORTUNE)
-                .addTag(INNATE_BLAST_PROTECTION)
+                //.addTag(INNATE_BLAST_PROTECTION)
                 .addTag(INNATE_PROJECTILE_PROTECTION)
                 .addTag(INNATE_FIRE_PROTECTION)
                 .addTag(INNATE_BANE_OF_ARTHROPODS)
@@ -339,6 +340,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(INNATE_SWEEPING_EDGE)
                 .addTag(INNATE_SMITE)
                 .addTag(INNATE_LOYALTY)
+
         ;
 
 

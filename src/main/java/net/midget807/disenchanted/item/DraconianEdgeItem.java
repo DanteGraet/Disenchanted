@@ -117,7 +117,7 @@ public class DraconianEdgeItem extends Item {
                 ((LivingEntity) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.RESISTANCE,
-                                20 * 10,
+                                20 * 5,
                                 2,
                                 false,
                                 true,
@@ -145,6 +145,26 @@ public class DraconianEdgeItem extends Item {
             if (!owner.isShiftKeyDown() || elapsed > 60) {
                 charge.remove(owner.getUUID());
             } else {
+                ((ServerPlayer) owner).addEffect(
+                        new MobEffectInstance(
+                                MobEffects.WEAKNESS,
+                                20*2,
+                                5,
+                                false,
+                                true,
+                                true
+                        )
+                );
+                ((ServerPlayer) owner).addEffect(
+                        new MobEffectInstance(
+                                MobEffects.SLOWNESS,
+                                20*2,
+                                5,
+                                false,
+                                true,
+                                true
+                        )
+                );
                 int count = 2 + (int) (elapsed/10);
                 level.sendParticles(
                         ParticleTypes.FLAME,
@@ -193,6 +213,13 @@ public class DraconianEdgeItem extends Item {
                 }
 
                 if (elapsed >= 40) {
+                    ((ServerPlayer) owner).removeEffect(
+                            MobEffects.WEAKNESS
+                    );
+                    ((ServerPlayer) owner).removeEffect(
+                            MobEffects.SLOWNESS
+                    );
+
                     charge.remove(owner.getUUID());
                     shockwave(level, (Player) owner, itemStack);
                 }

@@ -1,19 +1,35 @@
 package net.midget807.disenchanted.event;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.List;
+
+import static net.minecraft.core.component.DataComponents.*;
 
 public class DisenchantedItemComponentListener {
     public static void execute() {
@@ -35,9 +51,15 @@ public class DisenchantedItemComponentListener {
             //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
+            context.modify(DisenchantedItems.COBWEB_CLEANERS, builder -> modifyCobwebCleaners(builder));
 
         });
     }
+
+
+
+
+
 
     private static void modifyUnderworldTablet(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
@@ -214,7 +236,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Resistance Scorch \\n").withColor(0xAA0000),
                 Component.literal("Every hit reduces a Player's Fire Resistance By 60s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Vermillion Veil \\n").withColor(0xAA0000),
-                Component.literal("When falling below 3 Hearts, gain Resistance 3 For 10s. \\n").withColor(0xFFFFFF),
+                Component.literal("When falling below 3 Hearts, gain Resistance 3 For 5s. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
                 Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
@@ -313,7 +335,7 @@ public class DisenchantedItemComponentListener {
                 Component.literal("d").withColor(0x3FFEF6),
                 Component.literal("e \\n \\n").withColor(0x55FFFF),
                 Component.literal("Hadal Blight \\n").withColor(0x5555FF),
-                Component.literal("On hit applies Poison for 2s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("On hit applies Poison for 3s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Abyssal Mark \\n").withColor(0x5555FF),
                 Component.literal("Every 5th hit deals double damage and drags the Player towards you. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Eutrophication \\n").withColor(0x5555FF),
@@ -496,6 +518,45 @@ public class DisenchantedItemComponentListener {
                 Component.literal("true power").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(true)),
                 Component.literal("...").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
+
+    }
+
+    private static void modifyCobwebCleaners(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("<READ DESCRIPTION BEFORE USE>").withStyle(Style.EMPTY.withColor(ChatFormatting.RED).withItalic(true))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("A Quality-of-Life item that allows you to ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false)),
+                Component.literal("instamine cobwebs").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false)),
+                Component.literal(". This item is ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false)),
+                Component.literal("ONLY ").withStyle(Style.EMPTY.withColor(ChatFormatting.RED).withItalic(true).withBold(true)),
+                Component.literal("to be used to clean up cobwebs after a battle, and ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false)),
+                Component.literal("NOT IN PVP").withStyle(Style.EMPTY.withColor(ChatFormatting.RED).withBold(true).withItalic(false)),
+                Component.literal(". \\n \\n Misuse of this item is bannable. \\n").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+        )));
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.MINING_EFFICIENCY,
+                        new AttributeModifier(
+                                DisenchantedMain.id("instamine"),
+                                200,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.MAINHAND
+                )
+                .build()
+        );
+
+        builder.set(DataComponents.TOOLTIP_DISPLAY, builder.getOrDefault(TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
+                        .withHidden(ENCHANTMENTS, true)
+                        .withHidden(UNBREAKABLE, true)
+        );
 
     }
 

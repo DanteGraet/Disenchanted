@@ -63,6 +63,9 @@ public class DisenchantedModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(RICOCHET_ARROW, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MAGIC_ARROW, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ECHO_ARROW, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(COBWEB_CLEANERS, ModelTemplates.FLAT_ITEM);
+
     }
 
     /** Generates the 16x16 GUI model and allows for a custom handheld model to be used. Append "_handheld" to assign the desired model JSON.

@@ -169,7 +169,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
 
                 //plating
-                this.shaped(RecipeCategory.MISC, CUT_LEATHER, 6)
+                this.shaped(RecipeCategory.COMBAT, CUT_LEATHER, 6)
                         .group("equipment")
                         .pattern("LS ")
                         .pattern("SLS")
@@ -179,7 +179,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_leather", this.has(LEATHER))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, COPPER_PLATING, 6)
+                this.shaped(RecipeCategory.COMBAT, COPPER_PLATING, 6)
                         .group("equipment")
                         .pattern("CC ")
                         .pattern("CBC")
@@ -189,7 +189,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_copper", this.has(COPPER_INGOT))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, CHAIN_MAIL, 6)
+                this.shaped(RecipeCategory.COMBAT, CHAIN_MAIL, 6)
                         .group("equipment")
                         .pattern("IN ")
                         .pattern("NIN")
@@ -199,7 +199,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, REINFORCED_IRON_PLATING, 6)
+                this.shaped(RecipeCategory.COMBAT, REINFORCED_IRON_PLATING, 6)
                         .group("equipment")
                         .pattern("II ")
                         .pattern("IDI")
@@ -209,7 +209,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_diamond", this.has(DIAMOND))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, GILDED_PLATING, 6)
+                this.shaped(RecipeCategory.COMBAT, GILDED_PLATING, 6)
                         .group("equipment")
                         .pattern("GG ")
                         .pattern("GAG")
@@ -221,7 +221,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 //armor amour
 
-                this.shaped(RecipeCategory.MISC, CHAINMAIL_BOOTS, 1)
+                this.shaped(RecipeCategory.COMBAT, CHAINMAIL_BOOTS, 1)
                         .group("equipment")
                         .pattern("X X")
                         .pattern("X X")
@@ -229,7 +229,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, CHAINMAIL_LEGGINGS, 1)
+                this.shaped(RecipeCategory.COMBAT, CHAINMAIL_LEGGINGS, 1)
                         .group("equipment")
                         .pattern("XXX")
                         .pattern("X X")
@@ -238,7 +238,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, CHAINMAIL_CHESTPLATE, 1)
+                this.shaped(RecipeCategory.COMBAT, CHAINMAIL_CHESTPLATE, 1)
                         .group("equipment")
                         .pattern("X X")
                         .pattern("XXX")
@@ -247,7 +247,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, CHAINMAIL_HELMET, 1)
+                this.shaped(RecipeCategory.COMBAT, CHAINMAIL_HELMET, 1)
                         .group("equipment")
                         .pattern("XXX")
                         .pattern("X X")
@@ -292,6 +292,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
 
+                /*
                 this.shaped(RecipeCategory.MISC, HARVEST_TABLET_FRAGMENT, 1)
                         .group("equipment")
                         .pattern(" X ")
@@ -331,7 +332,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('T',Ingredient.of(VAULT_TABLET_FRAGMENT))
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
-
+*/
 
                 //mythics
                 this.shaped(RecipeCategory.MISC, ABYSSAL_FANG, 1)
@@ -375,7 +376,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH_BUCKET, 1)
                         .requires(PUFFERFISH)
-                        .requires(WATER_BUCKET)
+                        .requires(BUCKET)
                         .unlockedBy("has_pufferfish", this.has(PUFFERFISH))
                         .unlockedBy("has_bucket", this.has(WATER_BUCKET))
                         .save(this.output);
@@ -384,6 +385,13 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                 this.shapeless(RecipeCategory.FOOD, DisenchantedBlocks.GLISTERING_MELON, 1)
                         .requires(Items.GLISTERING_MELON_SLICE, 9)
                         .unlockedBy("has_GLISTERING_MELON_SLICE", this.has(Items.GLISTERING_MELON_SLICE))
+                        .save(this.output);
+
+
+                this.shapeless(RecipeCategory.MISC, COBWEB_CLEANERS, 1)
+                        .requires(SHEARS, 1)
+                        .requires(LAPIS_LAZULI, 1)
+                        .unlockedBy("has_shears", this.has(SHEARS))
                         .save(this.output);
             }
 

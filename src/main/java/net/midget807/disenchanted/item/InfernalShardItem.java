@@ -1,6 +1,7 @@
 package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,6 +30,7 @@ public class InfernalShardItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
 
+
         Level level = context.getLevel();
         Player player = context.getPlayer();
         ItemStack itemStack = context.getItemInHand();
@@ -52,6 +54,23 @@ public class InfernalShardItem extends Item {
                                     0.4F,
                                     0.5F
                             );
+
+                    }
+                    return InteractionResult.FAIL;
+
+                } else if (!RitualManager.isRitualTime()) {
+                    if (player != null) {
+                        player.sendSystemMessage(
+                                Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm? smh\"").withColor(0x808080));
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                DisenchantedSounds.CAT_LAUGH,
+                                SoundSource.MASTER,
+                                0.4F,
+                                1F
+                        );
 
                     }
                     return InteractionResult.FAIL;

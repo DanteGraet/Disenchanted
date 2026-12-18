@@ -53,6 +53,7 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
+            context.modify(Items.GOLDEN_APPLE, builder -> modifyGoldenApple(builder));
             context.modify(Items.ENDER_PEARL, builder -> modifyEnderPearl(builder));
 
             //to compensate for enchantment glint no longer affecting rarity (see ItemStackMixin) i've manually re-epic'ed these items
@@ -337,8 +338,6 @@ public class DefaultItemComponentListener {
 
                         }
 
-
-
                     }
 
 
@@ -421,7 +420,11 @@ public class DefaultItemComponentListener {
     }
 
     private static void modifyWindCharge(DataComponentMap.Builder builder) {
-        builder.set(USE_COOLDOWN, new UseCooldown(1.5F));
+        builder.set(USE_COOLDOWN, new UseCooldown(2.5F));
+    }
+
+    private static void modifyGoldenApple(DataComponentMap.Builder builder) {
+        builder.set(USE_COOLDOWN, new UseCooldown(3.4F)); //it takes 1.6 seconds to eat a food item, so this amounts to 5s total delay.
     }
 
     private static void makeEpic(DataComponentMap.Builder builder) {
@@ -1092,7 +1095,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_boots"),
-                                1,
+                                2,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.FEET
@@ -1128,7 +1131,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_leggings"),
-                                6,
+                                5,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.LEGS

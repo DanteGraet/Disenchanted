@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 public class DisenchantedSounds {
     public static final SoundEvent SONAR_PULSE = register("sonar_pulse");
     public static final SoundEvent HAHA = register("haha");
+    public static final SoundEvent CAT_LAUGH = register("cat_laugh");
 
     private static SoundEvent register(String name) {
         Identifier id = DisenchantedMain.id(name);
