@@ -292,6 +292,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
 
+                /*
                 this.shaped(RecipeCategory.MISC, HARVEST_TABLET_FRAGMENT, 1)
                         .group("equipment")
                         .pattern(" X ")
@@ -331,7 +332,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('T',Ingredient.of(VAULT_TABLET_FRAGMENT))
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
-
+*/
 
                 //mythics
                 this.shaped(RecipeCategory.MISC, ABYSSAL_FANG, 1)
